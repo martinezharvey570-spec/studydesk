@@ -125,15 +125,15 @@
   /* 3 档鲜明排版密度：极紧凑 / 标准均衡 / 舒展宽松 */
   [data-density="compact"] {
     --card-pad: 13px 16px; --card-gap: 9px; --opt-pad: 7px 11px; --opt-gap: 6px;
-    --sec-gap: 10px; --tbl-pad: 5px 9px; --doc-max: 1120px;
+    --sec-gap: 10px; --tbl-pad: 5px 9px; --doc-max: 1360px;
   }
   [data-density="balanced"], [data-density="comfortable"] {
     --card-pad: 20px 24px; --card-gap: 16px; --opt-pad: 11px 15px; --opt-gap: 9px;
-    --sec-gap: 16px; --tbl-pad: 8px 12px; --doc-max: 980px;
+    --sec-gap: 16px; --tbl-pad: 8px 12px; --doc-max: 1260px;
   }
   [data-density="spacious"] {
     --card-pad: 30px 36px; --card-gap: 26px; --opt-pad: 15px 19px; --opt-gap: 13px;
-    --sec-gap: 24px; --tbl-pad: 11px 15px; --doc-max: 860px;
+    --sec-gap: 24px; --tbl-pad: 11px 15px; --doc-max: 1140px;
   }
 
   * { box-sizing: border-box; }
@@ -230,13 +230,13 @@
 
   /* ================= 主布局 ================= */
   .shell {
-    max-width: 1440px; margin: 0 auto; padding: 18px 24px 44px;
-    display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 22px;
+    max-width: 1520px; margin: 0 auto; padding: 18px 24px 44px;
+    display: grid; grid-template-columns: 244px minmax(0, 1fr); gap: 20px;
     align-items: start;
   }
   .shell.no-sidebar { grid-template-columns: minmax(0, 1fr); max-width: var(--doc-max); }
   .shell.no-sidebar aside { display: none; }
-  .shell.focus-layout { grid-template-columns: minmax(0, 1fr); max-width: 1400px; }
+  .shell.focus-layout { grid-template-columns: minmax(0, 1fr); max-width: 1440px; }
   .shell.focus-layout aside { display: none; }
   .shell.focus-single { max-width: 900px; }
 
@@ -377,44 +377,23 @@
     }
   }
 
-  /* ================= 真实高校考卷结构 ================= */
+  /* ================= 舒展试卷整卷布局 ================= */
   .exam-paper-sheet {
-    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 6px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
-    max-width: 960px; margin: 0 auto; overflow: hidden; display: flex; align-items: stretch;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px;
+    box-shadow: var(--shadow-card); max-width: 100%; overflow: hidden;
   }
-  .exam-bind-strip {
-    width: 44px; flex-shrink: 0; background: var(--surface-sub);
-    border-right: 1.5px dashed var(--border-strong);
-    padding: 28px 6px; display: flex; flex-direction: column; align-items: center; gap: 26px;
-    user-select: none; color: var(--muted);
-  }
-  .exam-bind-seal {
-    writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 0.28em;
-    font-size: 11px; font-weight: 700; color: var(--muted);
-  }
-  .exam-bind-fields {
-    writing-mode: vertical-rl; font-size: 11px; color: var(--muted); letter-spacing: 0.14em; opacity: 0.85;
-  }
-  .exam-sheet-main { flex: 1; min-width: 0; padding: 26px 34px 36px; }
+  .exam-sheet-main { padding: 24px 32px 32px; }
   @media (max-width: 899px) {
-    .exam-paper-sheet { flex-direction: column; }
-    .exam-bind-strip {
-      width: 100%; border-right: none; border-bottom: 1.5px dashed var(--border-strong);
-      padding: 8px 14px; flex-direction: row; justify-content: space-between; gap: 8px;
-    }
-    .exam-bind-seal, .exam-bind-fields { writing-mode: horizontal-tb; text-orientation: mixed; letter-spacing: 0.08em; }
     .exam-sheet-main { padding: 18px 16px 26px; }
   }
 
-  .exam-head { text-align: center; padding-bottom: 18px; margin-bottom: 10px; border-bottom: 2px solid var(--text); }
-  .exam-head-subtop { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 6px; }
+  .exam-head { text-align: center; padding-bottom: 16px; margin-bottom: 6px; border-bottom: 2px solid var(--text); }
   .exam-head-title {
-    margin: 0 0 8px; font-size: calc(var(--fs-h2) * 1.06); font-weight: 800; color: var(--text);
-    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif; letter-spacing: 0.04em;
+    margin: 0 0 6px; font-size: calc(var(--fs-h2) * 1.05); font-weight: 800; color: var(--text);
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif; letter-spacing: 0.03em;
   }
-  .exam-head-meta { font-size: calc(var(--fs-body) * 0.86); color: var(--text-sec); margin: 0 0 14px; }
-  .exam-score-tbl-wrap { overflow-x: auto; margin: 0 auto 14px; max-width: 680px; }
+  .exam-head-meta { font-size: calc(var(--fs-body) * 0.86); color: var(--muted); margin: 0 0 12px; }
+  .exam-score-tbl-wrap { overflow-x: auto; margin: 0 auto 12px; max-width: 780px; }
   table.exam-score-tbl {
     width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; background: var(--surface);
   }
@@ -426,19 +405,19 @@
   table.exam-score-tbl td { color: var(--text-sec); }
   .exam-toolbar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); text-align: left;
+    gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); text-align: left;
   }
   .exam-toolbar-note { font-size: 12px; color: var(--muted); }
   .exam-toolbar-acts { display: flex; flex-wrap: wrap; gap: 6px; }
 
   .exam-sec-head {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 16px 0 10px; margin-top: var(--sec-gap);
+    padding: 14px 0 8px; margin-top: var(--sec-gap);
     border-bottom: 1.5px solid var(--text); scroll-margin-top: 74px;
   }
   .exam-sec-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .exam-sec-box {
-    border: 1px solid var(--border-strong); border-radius: 3px; min-width: 78px;
+    border: 1px solid var(--border-strong); border-radius: 4px; min-width: 72px;
     text-align: center; background: var(--surface-sub); overflow: hidden; flex-shrink: 0;
   }
   .exam-sec-box-lbl { font-size: 10.5px; color: var(--muted); border-bottom: 1px solid var(--border-strong); padding: 2px 6px; font-weight: 600; }
@@ -484,14 +463,6 @@
   .q-card.is-paper-item:hover .q-tools { opacity: 1; }
   .paper-q-num { font-size: calc(var(--fs-stem) * 1.02); font-weight: 800; color: var(--text); }
   .paper-q-pts { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-  .paper-bracket {
-    display: inline-flex; align-items: center; justify-content: center; min-width: 44px;
-    padding: 0 6px; border-bottom: 1.5px solid var(--border-strong);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800;
-    font-size: calc(var(--fs-stem) * 0.96); color: var(--muted); letter-spacing: 0.05em;
-  }
-  .paper-bracket.is-ok { color: var(--ok); border-bottom-color: var(--ok); }
-  .paper-bracket.is-err { color: var(--err); border-bottom-color: var(--err); }
   .q-card.is-paper-item .opts.is-tf {
     display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;
   }
@@ -1035,8 +1006,8 @@
   </nav>
 
   <div class="header-right">
-    <button class="pill-btn" id="appearBtn" onclick="toggleAppearPopover(event)" title="字体大小、紧凑与舒展排版实时调节">Aa 排版</button>
-    <button class="pill-btn" id="globalBtn" onclick="toggleGlobalMode()" title="全局沉浸模式 (G)">全局</button>
+    <button class="pill-btn" id="appearBtn" onclick="toggleAppearPopover(event)" title="字体与排版">Aa 排版</button>
+    <button class="pill-btn" id="globalBtn" onclick="toggleGlobalMode()" title="全屏模式 (G)">全屏</button>
   </div>
 </header>
 
@@ -1062,18 +1033,18 @@
 
     <div id="bankSidebar">
       <div class="stat-panel">
-        <div class="stat-row"><span>当前学科掌握</span><span class="stat-num" id="progText">0 / 0</span></div>
+        <div class="stat-row"><span>掌握进度</span><span class="stat-num" id="progText">0 / 0</span></div>
         <div class="prog-track"><div class="prog-bar" id="progBar"></div></div>
       </div>
-      <div class="aside-label">试卷与章节目录</div>
+      <div class="aside-label">目录</div>
       <div id="chapList"></div>
     </div>
 
     <div id="kbSidebar" style="display:none;">
       <div class="stat-panel">
-        <div class="stat-row"><span id="kbSubjLabel">教材知识体系</span><span class="stat-num" id="kbChapTotal">11 章</span></div>
+        <div class="stat-row"><span id="kbSubjLabel">知识体系</span><span class="stat-num" id="kbChapTotal">11 章</span></div>
       </div>
-      <div class="aside-label">章节目录</div>
+      <div class="aside-label">目录</div>
       <div id="kbChapList"></div>
     </div>
   </aside>
@@ -1086,15 +1057,15 @@
         <div class="toolbar-row" style="flex:1;min-width:200px;">
           <div class="search-pill-wrap" style="max-width:420px;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="kbSearchBox" placeholder="搜索知识库概念、公式、步骤、易错点..." oninput="onKbSearchInput()" />
+            <input type="search" id="kbSearchBox" placeholder="搜概念、公式、易错点..." oninput="onKbSearchInput()" />
             <button class="search-clear-btn" id="kbSearchClear" onclick="clearKbSearch()" title="清空">×</button>
           </div>
           <span class="result-info" id="kbInfo"></span>
         </div>
         <div class="toolbar-row">
           <div class="mode-switch" id="kbExpandSwitch">
-            <button class="mode-btn active" data-kbm="compact" onclick="setKbExpandMode('compact')">精简选项卡</button>
-            <button class="mode-btn" data-kbm="all" onclick="setKbExpandMode('all')">全展开视图</button>
+            <button class="mode-btn active" data-kbm="compact" onclick="setKbExpandMode('compact')">标签页</button>
+            <button class="mode-btn" data-kbm="all" onclick="setKbExpandMode('all')">全展开</button>
           </div>
         </div>
       </div>
@@ -1106,10 +1077,10 @@
         <div class="toolbar-row" style="flex:1;min-width:200px;">
           <div class="search-pill-wrap">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="searchBox" placeholder="搜索题号、术语、公式..." oninput="onSearchInput()" />
+            <input type="search" id="searchBox" placeholder="搜题号、关键词..." oninput="onSearchInput()" />
             <button class="search-clear-btn" id="bankSearchClear" onclick="state.searchKw='';syncFilterInputs();renderBank()" title="清空">×</button>
           </div>
-          <button class="pill-btn" id="filterPopBtn" onclick="openFilterModal()">筛选/排序</button>
+          <button class="pill-btn" id="filterPopBtn" onclick="openFilterModal()">筛选</button>
           <span class="result-info" id="resultInfo">共 0 题</span>
           <span id="activeChipsWrap" style="display:inline-flex;gap:6px;flex-wrap:wrap;"></span>
         </div>
@@ -1124,11 +1095,11 @@
           <div class="menu-wrap">
             <button class="pill-btn" onclick="toggleToolsMenu(event)">更多</button>
             <div class="menu-pop" id="toolsMenu">
-              <button class="menu-item" onclick="toggleAllAns(true);closeToolsMenu()">全部展开解析</button>
-              <button class="menu-item" onclick="toggleAllAns(false);closeToolsMenu()">全部收起解析</button>
+              <button class="menu-item" onclick="toggleAllAns(true);closeToolsMenu()">展开全部解析</button>
+              <button class="menu-item" onclick="toggleAllAns(false);closeToolsMenu()">收起全部解析</button>
               <button class="menu-item" onclick="confirmRedoCurrentList();closeToolsMenu()">重做当前列表</button>
               <div class="menu-sep"></div>
-              <button class="menu-item" onclick="openExportModal();closeToolsMenu()">输出与打印试卷 (PDF / Word / MD)</button>
+              <button class="menu-item" onclick="openExportModal();closeToolsMenu()">导出试卷 (PDF / Word / MD)</button>
               <div class="menu-sep"></div>
               <button class="menu-item danger" onclick="confirmResetSubject();closeToolsMenu()">清空本学科记录</button>
             </div>
@@ -1145,13 +1116,13 @@
 <div class="global-hud" id="globalHud"></div>
 <div class="backdrop" id="backdrop" onclick="closeAllOverlays()"></div>
 
-<!-- 实时无遮罩：外观与排版浮卡（点选时背后页面实时变化预览） -->
+<!-- 实时无遮罩：排版调节浮卡 -->
 <div class="appear-pop" id="appearPop" onclick="event.stopPropagation()">
   <div class="sheet-head">
-    <span class="sheet-title">阅读排版与外观（实时预览）</span>
+    <span class="sheet-title">排版调节</span>
     <button class="pill-btn" onclick="closeAppearPopover()" style="height:30px;padding:0 12px;">完成</button>
   </div>
-  <div class="modal-body" id="appearBody" style="gap:13px;padding:15px 18px;"></div>
+  <div class="modal-body" id="appearBody" style="gap:12px;padding:14px 16px;"></div>
 </div>
 
 <!-- 右侧分组答题卡抽屉 -->
@@ -1197,11 +1168,11 @@ function getEffectivePageSize(totalLen) {
   return Math.max(1, parseInt(state.pageSize, 10) || 50);
 }
 const SORT_LABELS = {
-  default: '默认课程序（由易到难）',
-  levelAsc: '纯按难度（入门 -> 提分）',
-  typeGroup: '按题型归并',
-  todoFirst: '错题与未掌握置顶',
-  freqFirst: '核心必考置顶'
+  default: '默认顺序',
+  levelAsc: '由易到难',
+  typeGroup: '按题型归类',
+  todoFirst: '未掌握优先',
+  freqFirst: '必考优先'
 };
 
 const isMobileInit = window.innerWidth < 768;
@@ -1239,9 +1210,9 @@ const state = {
   density: normalizeDensity(localStorage.getItem('sd_density') || 'balanced'),
   pageSize: normalizePageSize(localStorage.getItem('sd_pagesize') || 'all'),
   sortMode: localStorage.getItem('sd_sort') || 'default',
-  freqFilter: 'all',
-  levelFilter: 'all',
-  typeFilter: 'all',
+  freqFilter: [],
+  levelFilter: [],
+  typeFilter: [],
   statusFilter: 'all',
   wrongScope: 'all',
   searchKw: '',
@@ -1293,10 +1264,10 @@ function initSubjectDefaults() {
     state.kbChapterId = s.knowledgeBase.length ? s.knowledgeBase[0].id : '';
   }
   const types = getSubjectTypes(s);
-  if (state.typeFilter !== 'all' && !types.includes(state.typeFilter)) state.typeFilter = 'all';
+  state.typeFilter = (state.typeFilter || []).filter(t => types.includes(t));
   document.getElementById('subjPillName').textContent = s.shortName || s.name;
   document.getElementById('mobSubjName').textContent = s.name;
-  document.getElementById('kbSubjLabel').textContent = s.shortName + '知识体系';
+  document.getElementById('kbSubjLabel').textContent = s.shortName;
   document.getElementById('kbChapTotal').textContent = `${s.knowledgeBase.length} 章`;
 }
 
@@ -1425,7 +1396,7 @@ function switchSubject(sid) {
 }
 
 function jumpToPractice(chapter, keyword) {
-  state.freqFilter = 'all'; state.levelFilter = 'all'; state.typeFilter = 'all'; state.statusFilter = 'all';
+  state.freqFilter = []; state.levelFilter = []; state.typeFilter = []; state.statusFilter = 'all';
   state.searchKw = keyword || '';
   if (state.globalMode && state.studyMode !== 'focus') {
     state._prevModeBeforeGlobal = state._prevModeBeforeGlobal || state.studyMode;
@@ -1465,7 +1436,7 @@ function syncFilterInputs() {
 }
 
 function resetFilters(silent) {
-  state.freqFilter = 'all'; state.levelFilter = 'all'; state.typeFilter = 'all'; state.statusFilter = 'all'; state.wrongScope = 'all';
+  state.freqFilter = []; state.levelFilter = []; state.typeFilter = []; state.statusFilter = 'all'; state.wrongScope = 'all';
   state.sortMode = 'default'; localStorage.setItem('sd_sort', 'default');
   state.searchKw = ''; state.focusIdx = 0; state.page = 0;
   syncFilterInputs();
@@ -1974,11 +1945,11 @@ function renderOverview() {
     featuredCards.push(`
       <div class="ov-feature-card">
         <div style="flex:1;min-width:210px;">
-          <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:3px;">整套期末真题复原卷（整卷连续排版）</div>
+          <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:3px;">期末复原卷</div>
           <div style="font-size:16px;font-weight:800;color:var(--text);">${escapeHtml(paperCh)}</div>
-          <div style="font-size:13px;color:var(--text-sec);margin-top:3px;">辨析20分 · 简答30分 · 实验10分 · 计算40分 · 已掌握 ${paperDone}/${paperQs.length}</div>
+          <div style="font-size:13px;color:var(--text-sec);margin-top:3px;">满分 100 分 · 已掌握 ${paperDone}/${paperQs.length}</div>
         </div>
-        <button class="pill-btn primary" onclick="jumpToPractice('${jsAttr(paperCh)}')">打开整张试卷</button>
+        <button class="pill-btn primary" onclick="jumpToPractice('${jsAttr(paperCh)}')">打开试卷</button>
       </div>
     `);
   }
@@ -1986,11 +1957,11 @@ function renderOverview() {
     featuredCards.push(`
       <div class="ov-feature-card neutral">
         <div style="flex:1;min-width:200px;">
-          <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:3px;">断点续学</div>
-          <div style="font-size:15px;font-weight:700;color:var(--text);">上次停在：${escapeHtml(lastQ.id)}</div>
+          <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:3px;">继续学习</div>
+          <div style="font-size:15px;font-weight:700;color:var(--text);">${escapeHtml(lastQ.id)}</div>
           <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">${escapeHtml(lastQ.chapter)}</div>
         </div>
-        <button class="pill-btn" onclick="resumeLastStudy()">继续刷题</button>
+        <button class="pill-btn" onclick="resumeLastStudy()">继续</button>
       </div>
     `);
   }
@@ -2011,11 +1982,11 @@ function renderOverview() {
         </div>
         <div class="ov-chap-foot">
           <div style="flex:1;min-width:110px;">
-            <div class="stat-row"><span>掌握 ${chDone}/${chQs.length}</span><span>${chPct}%</span></div>
+            <div class="stat-row"><span>${chDone}/${chQs.length}</span><span>${chPct}%</span></div>
             <div class="prog-track" style="margin-top:5px;"><div class="prog-bar" style="width:${chPct}%"></div></div>
           </div>
           <div style="display:flex;gap:6px;flex-shrink:0;">
-            <button class="pill-btn" style="height:32px;padding:0 12px;font-size:12.5px;" onclick="setView('kb', {kbChapterId:'${jsAttr(kbCh.id)}'})">学知识</button>
+            <button class="pill-btn" style="height:32px;padding:0 12px;font-size:12.5px;" onclick="setView('kb', {kbChapterId:'${jsAttr(kbCh.id)}'})">知识</button>
             <button class="pill-btn primary" style="height:32px;padding:0 14px;font-size:12.5px;" onclick="jumpToPractice('${jsAttr(kbCh.practiceChapter)}')">刷题</button>
           </div>
         </div>
@@ -2031,21 +2002,21 @@ function renderOverview() {
         <p class="ov-hero-desc">${escapeHtml(s.subtitle || '')}</p>
       </div>
       <div class="ov-hero-actions">
-        <button class="pill-btn" onclick="openExportModal('paper')">输出试卷/题库</button>
-        <button class="pill-btn" onclick="setView('kb')">完整知识库</button>
-        <button class="pill-btn primary" onclick="setView('bank')">进入题库练习</button>
+        <button class="pill-btn" onclick="openExportModal('paper')">导出</button>
+        <button class="pill-btn" onclick="setView('kb')">知识库</button>
+        <button class="pill-btn primary" onclick="setView('bank')">开始刷题</button>
       </div>
     </div>
     ${featuredCards.length ? `<div class="ov-featured-grid">${featuredCards.join('')}</div>` : ''}
     <div class="ov-stats">
-      <div class="ov-stat-card"><div class="ov-stat-lbl">题库总量</div><div class="ov-stat-val">${totalQ}</div><div class="ov-stat-hint">覆盖必考 ${s.knowledgeBase.length} 章${paperQs.length ? '与复原真题卷' : ''}</div></div>
-      <div class="ov-stat-card"><div class="ov-stat-lbl">已掌握进度</div><div class="ov-stat-val">${pct}%</div><div class="ov-stat-hint">已完成 ${doneQ} / ${totalQ} 题</div></div>
-      <div class="ov-stat-card"><div class="ov-stat-lbl">客观判定正确率</div><div class="ov-stat-val">${accStr}</div><div class="ov-stat-hint">已作答 ${mcqAns} 道判断/单选</div></div>
-      <div class="ov-stat-card"><div class="ov-stat-lbl">错题与收藏</div><div class="ov-stat-val">${wrongOrFav}</div><div class="ov-stat-hint"><button style="border:none;background:none;color:var(--accent);padding:0;font-size:12px;font-weight:700;cursor:pointer;" onclick="setView('wrong')">进入错题本攻克</button></div></div>
+      <div class="ov-stat-card"><div class="ov-stat-lbl">总题量</div><div class="ov-stat-val">${totalQ}</div><div class="ov-stat-hint">${s.knowledgeBase.length} 章${paperQs.length ? ' + 复原卷' : ''}</div></div>
+      <div class="ov-stat-card"><div class="ov-stat-lbl">掌握度</div><div class="ov-stat-val">${pct}%</div><div class="ov-stat-hint">${doneQ} / ${totalQ} 题</div></div>
+      <div class="ov-stat-card"><div class="ov-stat-lbl">正确率</div><div class="ov-stat-val">${accStr}</div><div class="ov-stat-hint">已答 ${mcqAns} 题</div></div>
+      <div class="ov-stat-card"><div class="ov-stat-lbl">错题收藏</div><div class="ov-stat-val">${wrongOrFav}</div><div class="ov-stat-hint"><button style="border:none;background:none;color:var(--accent);padding:0;font-size:12px;font-weight:700;cursor:pointer;" onclick="setView('wrong')">查看错题本</button></div></div>
     </div>
     <div class="ov-section-head">
-      <h2 class="ov-section-title">核心章节学习路径</h2>
-      <button class="pill-btn" onclick="openSubjectModal()" style="height:32px;font-size:12.5px;">切换学科 / 同步进度</button>
+      <h2 class="ov-section-title">章节目录</h2>
+      <button class="pill-btn" onclick="openSubjectModal()" style="height:32px;font-size:12.5px;">切换学科 / 同步</button>
     </div>
     <div class="ov-chap-grid">${chapCards}</div>
   `;
@@ -2092,7 +2063,7 @@ function renderKB() {
   if (!ch) return;
   document.getElementById('kbInfo').textContent = `${ch.num} · ${ch.sections.length} 节`;
   document.getElementById('mobTitlePill').textContent = `${ch.num} ${ch.title}`;
-  const isCore = ch.examLevel === '核心必考', jumpBtn = `<button class="pill-btn primary" onclick="jumpToPractice('${jsAttr(ch.practiceChapter)}')">刷本章配套习题</button>`;
+  const isCore = ch.examLevel === '核心必考', jumpBtn = `<button class="pill-btn primary" onclick="jumpToPractice('${jsAttr(ch.practiceChapter)}')">刷本章</button>`;
   const secPills = ch.sections.map((sec, sIdx) => `<button class="kb-sec-pill" onclick="scrollToKbSec('kbsec-${sIdx}')">${escapeHtml(sec.title)}</button>`).join('');
 
   container.innerHTML = `
@@ -2119,16 +2090,16 @@ function renderKB() {
 }
 
 function renderKbSectionCard(ch, sec, chapterPrefix, anchorId, secKey) {
-  const secPracticeBtn = sec.practiceKeyword ? `<button class="pill-btn" style="height:30px;padding:0 12px;font-size:12px;" onclick="jumpToPractice('${jsAttr(ch.practiceChapter)}','${jsAttr(sec.practiceKeyword)}')">练本节题</button>` : '';
+  const secPracticeBtn = sec.practiceKeyword ? `<button class="pill-btn" style="height:30px;padding:0 12px;font-size:12px;" onclick="jumpToPractice('${jsAttr(ch.practiceChapter)}','${jsAttr(sec.practiceKeyword)}')">刷本节</button>` : '';
   const prefixTag = chapterPrefix ? `<span class="tag tag-id" style="margin-right:8px;">${escapeHtml(chapterPrefix)}</span>` : '';
-  const focusSpan = sec.examFocus ? `<span class="kb-focus-chip">常考：${escapeHtml(sec.examFocus)}</span>` : '';
+  const focusSpan = sec.examFocus ? `<span class="kb-focus-chip">考点：${escapeHtml(sec.examFocus)}</span>` : '';
   const summarySpan = sec.summary ? `<span>${escapeHtml(sec.summary)}</span>` : '';
 
   const panels = [];
-  if (sec.sop && sec.sop.trim()) panels.push({ id: 'sop', label: '标准解题步骤', dot: '', html: formatRichText(sec.sop) });
-  if (sec.example && sec.example.trim()) panels.push({ id: 'example', label: '实例与演示', dot: 'ok', html: formatRichText(sec.example) });
-  if (Array.isArray(sec.pitfalls) && sec.pitfalls.length) panels.push({ id: 'pitfalls', label: `易错避坑 (${sec.pitfalls.length})`, dot: 'warn', html: `<ul>${sec.pitfalls.map(p => `<li>${renderInline(p)}</li>`).join('')}</ul>` });
-  if (Array.isArray(sec.keyPoints) && sec.keyPoints.length) panels.push({ id: 'keyPoints', label: `得分关键词 (${sec.keyPoints.length})`, dot: '', html: `<ul>${sec.keyPoints.map(p => `<li>${renderInline(p)}</li>`).join('')}</ul>` });
+  if (sec.sop && sec.sop.trim()) panels.push({ id: 'sop', label: '步骤', dot: '', html: formatRichText(sec.sop) });
+  if (sec.example && sec.example.trim()) panels.push({ id: 'example', label: '例题', dot: 'ok', html: formatRichText(sec.example) });
+  if (Array.isArray(sec.pitfalls) && sec.pitfalls.length) panels.push({ id: 'pitfalls', label: `易错 (${sec.pitfalls.length})`, dot: 'warn', html: `<ul>${sec.pitfalls.map(p => `<li>${renderInline(p)}</li>`).join('')}</ul>` });
+  if (Array.isArray(sec.keyPoints) && sec.keyPoints.length) panels.push({ id: 'keyPoints', label: `关键词 (${sec.keyPoints.length})`, dot: '', html: `<ul>${sec.keyPoints.map(p => `<li>${renderInline(p)}</li>`).join('')}</ul>` });
 
   let kitHtml = '';
   if (panels.length) {
@@ -2173,12 +2144,17 @@ function getQuestionFreqRank(q) {
 }
 function getFilteredList(baseList) {
   const rec = curRec(), kw = state.searchKw.trim().toLowerCase();
+  const freqArr = Array.isArray(state.freqFilter) ? state.freqFilter : [];
+  const levelArr = Array.isArray(state.levelFilter) ? state.levelFilter : [];
+  const typeArr = Array.isArray(state.typeFilter) ? state.typeFilter : [];
   const filtered = baseList.filter(q => {
     if (state.chapter !== 'all' && q.chapter !== state.chapter) return false;
-    if (state.freqFilter === 'hideSkip' && (q.freq === '跳过' || q.freq === '拓展')) return false;
-    if (state.freqFilter !== 'all' && state.freqFilter !== 'hideSkip' && q.freq !== state.freqFilter) return false;
-    if (state.levelFilter !== 'all' && q.level !== state.levelFilter) return false;
-    if (state.typeFilter !== 'all' && q.type !== state.typeFilter) return false;
+    if (freqArr.length) {
+      const fVal = q.freq === '跳过' ? '拓展' : q.freq;
+      if (!freqArr.includes(fVal)) return false;
+    }
+    if (levelArr.length && !levelArr.includes(q.level)) return false;
+    if (typeArr.length && !typeArr.includes(q.type)) return false;
     if (state.statusFilter === 'done' && !rec.done[q.id]) return false;
     if (state.statusFilter === 'todo' && rec.done[q.id]) return false;
     if (kw) {
@@ -2249,20 +2225,26 @@ function isSubOpen(qid, idx) { const k = `${qid}__${idx}`; return (k in state.su
 function renderFilterChips() {
   const chips = [];
   if (state.sortMode !== 'default' && (!isPaperChapter(state.chapter) || state.view === 'wrong')) {
-    chips.push(`<span class="filter-chip">序: ${escapeHtml(SORT_LABELS[state.sortMode] || state.sortMode)} <button onclick="state.sortMode='default';localStorage.setItem('sd_sort','default');syncFilterInputs();renderBank()">×</button></span>`);
+    chips.push(`<span class="filter-chip">${escapeHtml(SORT_LABELS[state.sortMode] || state.sortMode)} <button onclick="state.sortMode='default';localStorage.setItem('sd_sort','default');syncFilterInputs();renderBank()">×</button></span>`);
   }
-  if (state.typeFilter !== 'all') chips.push(`<span class="filter-chip">${escapeHtml(state.typeFilter)} <button onclick="state.typeFilter='all';syncFilterInputs();renderBank()">×</button></span>`);
-  if (state.levelFilter !== 'all') chips.push(`<span class="filter-chip">${escapeHtml(state.levelFilter)} <button onclick="state.levelFilter='all';syncFilterInputs();renderBank()">×</button></span>`);
-  if (state.freqFilter !== 'all') { const map = { '必考': '核心必考', '基础': '基础必会', 'hideSkip': '隐藏拓展' }; chips.push(`<span class="filter-chip">${map[state.freqFilter] || state.freqFilter} <button onclick="state.freqFilter='all';syncFilterInputs();renderBank()">×</button></span>`); }
+  (Array.isArray(state.typeFilter) ? state.typeFilter : []).forEach(t => {
+    chips.push(`<span class="filter-chip">${escapeHtml(t)} <button onclick="toggleFilterMulti('typeFilter','${jsAttr(t)}')">×</button></span>`);
+  });
+  (Array.isArray(state.levelFilter) ? state.levelFilter : []).forEach(lv => {
+    chips.push(`<span class="filter-chip">${escapeHtml(lv)} <button onclick="toggleFilterMulti('levelFilter','${jsAttr(lv)}')">×</button></span>`);
+  });
+  (Array.isArray(state.freqFilter) ? state.freqFilter : []).forEach(fq => {
+    chips.push(`<span class="filter-chip">${escapeHtml(fq)} <button onclick="toggleFilterMulti('freqFilter','${jsAttr(fq)}')">×</button></span>`);
+  });
   if (state.statusFilter !== 'all') chips.push(`<span class="filter-chip">${state.statusFilter === 'done' ? '已掌握' : '未掌握'} <button onclick="state.statusFilter='all';syncFilterInputs();renderBank()">×</button></span>`);
   if (state.view === 'wrong' && state.wrongScope !== 'all') chips.push(`<span class="filter-chip">${state.wrongScope === 'wrongOnly' ? '仅错题' : '仅收藏'} <button onclick="state.wrongScope='all';syncFilterInputs();renderBank()">×</button></span>`);
-  if (state.pageSize !== 'all' && (!isPaperChapter(state.chapter) || state.view === 'wrong')) chips.push(`<span class="filter-chip">每页 ${escapeHtml(state.pageSize)} 题 <button onclick="setPref('pageSize','all')">×</button></span>`);
-  if (state.searchKw.trim()) chips.push(`<span class="filter-chip">词: ${escapeHtml(state.searchKw.trim())} <button onclick="state.searchKw='';syncFilterInputs();renderBank()">×</button></span>`);
+  if (state.pageSize !== 'all' && (!isPaperChapter(state.chapter) || state.view === 'wrong')) chips.push(`<span class="filter-chip">每页${escapeHtml(state.pageSize)} <button onclick="setPref('pageSize','all')">×</button></span>`);
+  if (state.searchKw.trim()) chips.push(`<span class="filter-chip">${escapeHtml(state.searchKw.trim())} <button onclick="state.searchKw='';syncFilterInputs();renderBank()">×</button></span>`);
   const activeCount = chips.length;
-  if (activeCount >= 2) chips.push(`<span class="filter-chip" style="cursor:pointer;" onclick="resetFilters()">清空全部筛选</span>`);
+  if (activeCount >= 2) chips.push(`<span class="filter-chip" style="cursor:pointer;" onclick="resetFilters()">清空</span>`);
   document.getElementById('activeChipsWrap').innerHTML = chips.join('');
   const fBtn = document.getElementById('filterPopBtn');
-  fBtn.textContent = activeCount ? `筛选/排序 (${activeCount})` : '筛选/排序';
+  fBtn.textContent = activeCount ? `筛选 (${activeCount})` : '筛选';
   fBtn.classList.toggle('active', activeCount > 0);
 }
 
@@ -2293,25 +2275,24 @@ function buildPaperMastheadHtml() {
   }).join('');
   return `
     <div class="exam-head" id="paperMasthead">
-      <div class="exam-head-subtop">2025–2026 学年期末考试复原试卷（A 卷） · 闭卷 · 考试时间 120 分钟</div>
-      <h2 class="exam-head-title">《${escapeHtml(curSubject().shortName || curSubject().name)}》期末考试试卷</h2>
-      <p class="exam-head-meta">${totalPts ? `满分 ${totalPts} 分 · ` : ''}全卷共 ${currentFiltered.length} 题 · 点击题号栏可快速跳转对应大题</p>
+      <h2 class="exam-head-title">《${escapeHtml(curSubject().shortName || curSubject().name)}》期末复原卷</h2>
+      <p class="exam-head-meta">${totalPts ? `满分 ${totalPts} 分 · ` : ''}共 ${currentFiltered.length} 题 · 已掌握 ${doneCnt} 题</p>
       <div class="exam-score-tbl-wrap">
         <table class="exam-score-tbl">
-          <thead><tr><th style="width:62px;cursor:default;">题号</th>${headCols}<th>总分</th></tr></thead>
+          <thead><tr><th style="width:54px;cursor:default;">题号</th>${headCols}<th>总分</th></tr></thead>
           <tbody>
             <tr><td style="font-weight:700;">分值</td>${scoreCols}<td>${totalPts || 100} 分</td></tr>
-            <tr><td style="font-weight:700;">进度</td>${doneCols}<td style="font-weight:700;color:var(--accent);">${doneCnt}/${currentFiltered.length} 题</td></tr>
+            <tr><td style="font-weight:700;">掌握</td>${doneCols}<td style="font-weight:700;color:var(--accent);">${doneCnt}/${currentFiltered.length}</td></tr>
           </tbody>
         </table>
       </div>
       <div class="exam-toolbar">
-        <span class="exam-toolbar-note">提示：辨析题点击选项即可自动往括号写入对错，横线处可简写判断理由</span>
+        <span class="exam-toolbar-note">点击上方大题列可快速跳转</span>
         <div class="exam-toolbar-acts">
-          <button class="pill-btn primary" onclick="openExportModal('paper')">输出/打印整卷</button>
-          <button class="pill-btn" onclick="toggleAllAns(false)">模拟纯卷</button>
-          <button class="pill-btn" onclick="toggleAllAns(true)">全卷对答案</button>
-          <button class="pill-btn" onclick="confirmRedoCurrentList()">重做整卷</button>
+          <button class="pill-btn primary" onclick="openExportModal('paper')">导出试卷</button>
+          <button class="pill-btn" onclick="toggleAllAns(false)">纯卷模式</button>
+          <button class="pill-btn" onclick="toggleAllAns(true)">核对答案</button>
+          <button class="pill-btn" onclick="confirmRedoCurrentList()">重做</button>
         </div>
       </div>
     </div>
@@ -2421,10 +2402,6 @@ function renderBank() {
     }).join('');
     container.innerHTML = `
       <div class="exam-paper-sheet">
-        <div class="exam-bind-strip">
-          <span class="exam-bind-seal">装订线内请勿答题</span>
-          <span class="exam-bind-fields">学院：______ 专业：______ 姓名：______ 学号：________</span>
-        </div>
         <div class="exam-sheet-main">
           ${buildPaperMastheadHtml()}
           ${sectionsHtml}
@@ -2463,19 +2440,19 @@ function renderBank() {
           ${g.entries.map(e => renderQuestionCard(e.q, e.globalIdx + 1)).join('')}
         `;
       }).join('');
-    } else if ((state.chapter !== 'all' || state.sortMode === 'typeGroup') && state.typeFilter === 'all') {
+    } else if ((state.chapter !== 'all' || state.sortMode === 'typeGroup') && (!Array.isArray(state.typeFilter) || state.typeFilter.length !== 1)) {
       const typesOrder = getSubjectTypes(curSubject());
       const groups = groupSliceBy(q => q.type || '题目');
       bodyHtml = groups.map(g => {
         const tIdx = typesOrder.indexOf(g.key);
         const cn = SECTION_CN_NUMS[tIdx >= 0 ? tIdx : 0] || String((tIdx >= 0 ? tIdx : 0) + 1);
         const totalInType = currentFiltered.filter(q => (q.type || '题目') === g.key).length;
-        const subDesc = totalPages > 1 ? `本页 ${g.entries.length} 题 · 该题型共 ${totalInType} 题` : `共 ${totalInType} 题`;
+        const subDesc = totalPages > 1 ? `本页 ${g.entries.length} / ${totalInType} 题` : `共 ${totalInType} 题`;
         return `
           <div class="sec-divider">
             <div><h3 class="sec-div-title">${cn}、${escapeHtml(g.key)}</h3><div class="sec-div-sub">${subDesc}</div></div>
             <div class="sec-div-acts">
-              <button class="pill-btn" style="height:30px;padding:0 12px;font-size:12px;" onclick="toggleGroupAns('${jsAttr(g.key)}', true)">展开本组</button>
+              <button class="pill-btn" style="height:30px;padding:0 12px;font-size:12px;" onclick="toggleGroupAns('${jsAttr(g.key)}', true)">展开</button>
               <button class="pill-btn" style="height:30px;padding:0 12px;font-size:12px;" onclick="toggleGroupAns('${jsAttr(g.key)}', false)">收起</button>
             </div>
           </div>
@@ -2488,7 +2465,7 @@ function renderBank() {
         const totalInCh = currentFiltered.filter(q => (q.chapter || '未分章') === g.key).length;
         return `
           <div class="sec-divider">
-            <div><h3 class="sec-div-title">${escapeHtml(g.key)}</h3><div class="sec-div-sub">本章节共 ${totalInCh} 题</div></div>
+            <div><h3 class="sec-div-title">${escapeHtml(g.key)}</h3><div class="sec-div-sub">${totalInCh} 题</div></div>
             <div class="sec-div-acts">
               <button class="pill-btn" style="height:30px;padding:0 12px;font-size:12px;" onclick="selectChapter('${jsAttr(g.key)}')">仅看本章</button>
             </div>
@@ -2518,24 +2495,10 @@ function buildQuestionHeaderAndOptions(q, seqNum, inPaper) {
   const freqLabel = q.freq === '必考' ? '必考' : (q.freq === '基础' ? '基础' : '拓展');
   const lvCls = q.level && q.level.includes('Lv.1') ? 'tag-lv1' : (q.level && q.level.includes('Lv.2') ? 'tag-lv2' : 'tag-lv3');
 
-  let bracketHtml = '';
-  if (inPaper && isBianxi) {
-    let sym = '', bCls = '';
-    if (picked) {
-      sym = picked === 'A' ? '√' : '×';
-      bCls = picked === pureAns ? 'is-ok' : 'is-err';
-    } else if (state.studyMode === 'study') {
-      sym = pureAns === 'A' ? '√' : '×';
-      bCls = 'is-ok';
-    }
-    bracketHtml = `<span class="paper-bracket ${bCls}" title="作答后自动填入">[ ${sym || '&nbsp;&nbsp;'} ]</span>`;
-  }
-
   const metaHtml = inPaper ? `
       <div class="q-meta">
         ${seqNum ? `<span class="paper-q-num">${seqNum}.</span>` : ''}
         ${q.score ? `<span class="paper-q-pts">（${escapeHtml(q.score)}）</span>` : ''}
-        ${bracketHtml}
         ${q.level ? `<span class="tag ${lvCls}">${escapeHtml(q.level)}</span>` : ''}
         <span class="q-id-txt">${q.id}</span>
       </div>
@@ -2546,7 +2509,7 @@ function buildQuestionHeaderAndOptions(q, seqNum, inPaper) {
         ${q.level ? `<span class="tag ${lvCls}">${escapeHtml(q.level)}</span>` : ''}
         ${q.score ? `<span class="tag tag-score">${escapeHtml(q.score)}</span>` : ''}
         ${showChapInTag ? `<span class="tag tag-muted">${escapeHtml(q.chapter)} · ${escapeHtml(q.type)}</span>` : ''}
-        ${q.sourceTag ? `<span class="tag tag-src">${escapeHtml(q.sourceTag)}</span>` : ''}
+        ${!q.level && q.sourceTag ? `<span class="tag tag-src">${escapeHtml(q.sourceTag)}</span>` : ''}
         <span class="tag ${freqCls}">${freqLabel}</span>
       </div>
   `;
@@ -2555,16 +2518,16 @@ function buildQuestionHeaderAndOptions(q, seqNum, inPaper) {
     <div class="q-top">
       ${metaHtml}
       <div class="q-tools">
-        <button class="tool-btn ${isDone ? 'active-ok' : ''}" onclick="toggleDone('${q.id}')" title="标记为已掌握">
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg><span class="tool-lbl">${isDone ? '已掌握' : '掌握'}</span>
+        <button class="tool-btn ${isDone ? 'active-ok' : ''}" onclick="toggleDone('${q.id}')" title="掌握">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg><span class="tool-lbl">${isDone ? '已会' : '掌握'}</span>
         </button>
-        <button class="tool-btn ${isManualWrong ? 'active-err' : ''}" onclick="toggleManualWrong('${q.id}')" title="加入或移出错题本">
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><line x1="8" y1="5" x2="8" y2="8.5"/><circle cx="8" cy="11" r="0.6" fill="currentColor"/></svg><span class="tool-lbl">${isManualWrong ? '已在错题' : '存错题'}</span>
+        <button class="tool-btn ${isManualWrong ? 'active-err' : ''}" onclick="toggleManualWrong('${q.id}')" title="错题本">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><line x1="8" y1="5" x2="8" y2="8.5"/><circle cx="8" cy="11" r="0.6" fill="currentColor"/></svg><span class="tool-lbl">${isManualWrong ? '已在错' : '错题'}</span>
         </button>
-        <button class="tool-btn ${isFav ? 'active-warn' : ''}" onclick="toggleFav('${q.id}')" title="收藏本题">
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="8 2 9.9 5.9 14.2 6.5 11.1 9.5 11.8 13.8 8 11.8 4.2 13.8 4.9 9.5 1.8 6.5 6.1 5.9"/></svg><span class="tool-lbl">${isFav ? '已收藏' : '收藏'}</span>
+        <button class="tool-btn ${isFav ? 'active-warn' : ''}" onclick="toggleFav('${q.id}')" title="收藏">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="8 2 9.9 5.9 14.2 6.5 11.1 9.5 11.8 13.8 8 11.8 4.2 13.8 4.9 9.5 1.8 6.5 6.1 5.9"/></svg><span class="tool-lbl">${isFav ? '已藏' : '收藏'}</span>
         </button>
-        <button class="tool-btn" onclick="openPromptModal('${q.id}')" title="生成并复制提问口令">
+        <button class="tool-btn" onclick="openPromptModal('${q.id}')" title="提问口令">
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5v-2a1.5 1.5 0 0 1 1.5-1.5h5.5a1.5 1.5 0 0 1 1.5 1.5V9a1.5 1.5 0 0 1-1.5 1.5h-2"/><rect x="2" y="5.5" width="8.5" height="8.5" rx="1.5"/></svg><span class="tool-lbl">提问</span>
         </button>
       </div>
@@ -2591,7 +2554,7 @@ function buildQuestionHeaderAndOptions(q, seqNum, inPaper) {
   if (isBianxi) {
     const draft = (rec.userReasons && rec.userReasons[q.id]) || '';
     const lblHtml = inPaper ? `<span class="paper-reason-lbl">理由：</span>` : '';
-    reasonHtml = `<div class="reason-box-wrap">${lblHtml}<textarea class="reason-input" rows="1" placeholder="写下判断理由（为什么对/错、依据哪条公式定理，选填）..." oninput="autoGrowReason(this);saveReasonDraft('${q.id}', this.value)">${escapeHtml(draft)}</textarea></div>`;
+    reasonHtml = `<div class="reason-box-wrap">${lblHtml}<textarea class="reason-input" rows="1" placeholder="写下理由（选填）..." oninput="autoGrowReason(this);saveReasonDraft('${q.id}', this.value)">${escapeHtml(draft)}</textarea></div>`;
   }
   return { topHtml, optHtml: optHtml + reasonHtml, isDone, isWrong, isStdChoice, isBianxi, picked };
 }
@@ -2599,10 +2562,10 @@ function buildQuestionHeaderAndOptions(q, seqNum, inPaper) {
 function buildBianxiCheckHtml(q) {
   const rec = curRec(), isDone = !!rec.done[q.id], isManualWrong = !!(rec.manualWrong && rec.manualWrong[q.id]);
   const draft = (rec.userReasons && rec.userReasons[q.id] || '').trim();
-  const draftBlock = draft ? `<div class="reason-draft-quote"><strong>你的作答理由：</strong>${escapeHtml(draft)}</div>` : '';
-  const statusHint = isManualWrong ? '<span style="color:var(--err);font-weight:700;">已标记“理由未全”，已收录至错题本</span>'
-    : (isDone ? '<span style="color:var(--ok);font-weight:700;">已确认判定与理由均掌握</span>' : '<span>对照下方【核心物理原理】，检验你的理由是否说到了点子上：</span>');
-  return `${draftBlock}<div class="reason-check-bar">${statusHint}<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="pill-btn ${isDone && !isManualWrong ? 'active' : ''}" style="height:30px;padding:0 12px;font-size:12px;" onclick="markBianxiReason('${q.id}', true)">理由也掌握了</button><button class="pill-btn ${isManualWrong ? 'active' : ''}" style="height:30px;padding:0 12px;font-size:12px;color:var(--err);" onclick="markBianxiReason('${q.id}', false)">理由没写全，入错题</button></div></div>`;
+  const draftBlock = draft ? `<div class="reason-draft-quote"><strong>我的理由：</strong>${escapeHtml(draft)}</div>` : '';
+  const statusHint = isManualWrong ? '<span style="color:var(--err);font-weight:700;">已记为理由未全</span>'
+    : (isDone ? '<span style="color:var(--ok);font-weight:700;">判定与理由均掌握</span>' : '<span>核对理由要点：</span>');
+  return `${draftBlock}<div class="reason-check-bar">${statusHint}<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="pill-btn ${isDone && !isManualWrong ? 'active' : ''}" style="height:28px;padding:0 11px;font-size:12px;" onclick="markBianxiReason('${q.id}', true)">理由也对</button><button class="pill-btn ${isManualWrong ? 'active' : ''}" style="height:28px;padding:0 11px;font-size:12px;color:var(--err);" onclick="markBianxiReason('${q.id}', false)">理由不对，入错题</button></div></div>`;
 }
 
 function renderSplitQuestion(q, seqNum) {
@@ -2637,7 +2600,7 @@ function renderQuestionCard(q, seqNum, inPaper) {
     bodyBottomHtml = `<div class="action-row" style="margin-bottom:10px;"><button class="reveal-btn" onclick="toggleCardAllSubs('${q.id}', ${!allSubOpen})">${allSubOpen ? '收起全部小问' : `展开全部 ${q.subquestions.length} 问`}</button>${hasTopNote ? `<button class="redo-btn" onclick="toggleAns('${q.id}')">${topOpen ? '收起背景说明' : '查看背景与方法'}</button>` : ''}</div>${hasTopNote ? `<div class="ans-panel ${topOpen ? 'show' : ''}" style="margin-top:0;margin-bottom:12px;">${renderAnalysisBlocks(q.analysis)}</div>` : ''}<div class="subq-list">${subCards}</div>`;
   } else {
     const open = isQuestionOpen(q), showRedo = isStdChoice && !!picked;
-    bodyBottomHtml = `<div class="action-row"><button class="reveal-btn" onclick="toggleAns('${q.id}')">${open ? '收起解析' : (isBianxi ? '核对判定与理由解析' : '查看答案与技术解析')}</button>${showRedo ? `<button class="redo-btn" onclick="redoOne('${q.id}')">重做本题</button>` : ''}</div><div class="ans-panel ${open ? 'show' : ''}">${isBianxi ? buildBianxiCheckHtml(q) : ''}<div class="ans-banner"><span class="ans-banner-label">参考答案</span><span class="ans-banner-val">${formatRichText(q.answer)}</span></div>${renderAnalysisBlocks(q.analysis)}</div>`;
+    bodyBottomHtml = `<div class="action-row"><button class="reveal-btn" onclick="toggleAns('${q.id}')">${open ? '收起解析' : '看解析'}</button>${showRedo ? `<button class="redo-btn" onclick="redoOne('${q.id}')">重做</button>` : ''}</div><div class="ans-panel ${open ? 'show' : ''}">${isBianxi ? buildBianxiCheckHtml(q) : ''}<div class="ans-banner"><span class="ans-banner-label">参考答案</span><span class="ans-banner-val">${formatRichText(q.answer)}</span></div>${renderAnalysisBlocks(q.analysis)}</div>`;
   }
   const stateCls = (isWrong ? 'is-wrong' : (isDone ? 'is-done' : '')) + (inPaper ? ' is-paper-item' : '');
   return `<article class="q-card ${stateCls}" id="card-${q.id}">${topHtml}${optHtml}${bodyBottomHtml}</article>`;
@@ -2793,50 +2756,50 @@ function buildAppearBody() {
   const normDen = normalizeDensity(state.density);
   document.getElementById('appearBody').innerHTML = `
     <div class="pref-row">
-      <span class="pref-lbl">护眼主题（点选实时变化）</span>
+      <span class="pref-lbl">主题</span>
       <div class="seg">
-        <button class="${state.theme==='paper'?'active':''}" onclick="setPref('theme','paper')">云灰白</button>
-        <button class="${state.theme==='sepia'?'active':''}" onclick="setPref('theme','sepia')">护眼暖纸</button>
-        <button class="${state.theme==='dark'?'active':''}" onclick="setPref('theme','dark')">夜间深色</button>
+        <button class="${state.theme==='paper'?'active':''}" onclick="setPref('theme','paper')">浅灰</button>
+        <button class="${state.theme==='sepia'?'active':''}" onclick="setPref('theme','sepia')">暖纸</button>
+        <button class="${state.theme==='dark'?'active':''}" onclick="setPref('theme','dark')">深色</button>
       </div>
     </div>
     <div class="pref-row">
-      <span class="pref-lbl">字体大小（四档鲜明区分）</span>
+      <span class="pref-lbl">字号</span>
       <div class="seg">
-        <button class="${state.size==='sm'?'active':''}" onclick="setPref('size','sm')">小 13.5</button>
-        <button class="${state.size==='md'?'active':''}" onclick="setPref('size','md')">标准 15.5</button>
-        <button class="${state.size==='lg'?'active':''}" onclick="setPref('size','lg')">偏大 18</button>
-        <button class="${state.size==='xl'?'active':''}" onclick="setPref('size','xl')">超大 20.5</button>
+        <button class="${state.size==='sm'?'active':''}" onclick="setPref('size','sm')">小</button>
+        <button class="${state.size==='md'?'active':''}" onclick="setPref('size','md')">标准</button>
+        <button class="${state.size==='lg'?'active':''}" onclick="setPref('size','lg')">偏大</button>
+        <button class="${state.size==='xl'?'active':''}" onclick="setPref('size','xl')">超大</button>
       </div>
     </div>
     <div class="pref-row">
-      <span class="pref-lbl">排版宽松度（边距与行距同步缩放）</span>
+      <span class="pref-lbl">密度</span>
       <div class="seg">
-        <button class="${normDen==='compact'?'active':''}" onclick="setPref('density','compact')">极紧凑</button>
-        <button class="${normDen==='balanced'?'active':''}" onclick="setPref('density','balanced')">标准均衡</button>
-        <button class="${normDen==='spacious'?'active':''}" onclick="setPref('density','spacious')">舒展宽松</button>
+        <button class="${normDen==='compact'?'active':''}" onclick="setPref('density','compact')">紧凑</button>
+        <button class="${normDen==='balanced'?'active':''}" onclick="setPref('density','balanced')">均衡</button>
+        <button class="${normDen==='spacious'?'active':''}" onclick="setPref('density','spacious')">宽松</button>
       </div>
     </div>
     ${window.innerWidth >= 960 ? `
     <div class="pref-row">
-      <span class="pref-lbl">电脑端单题排版</span>
+      <span class="pref-lbl">单题布局</span>
       <div class="seg">
-        <button class="${state.splitLayout==='split'?'active':''}" onclick="setPref('splitLayout','split')">左题右解分屏</button>
-        <button class="${state.splitLayout==='single'?'active':''}" onclick="setPref('splitLayout','single')">居中单栏</button>
+        <button class="${state.splitLayout==='split'?'active':''}" onclick="setPref('splitLayout','split')">左题右解</button>
+        <button class="${state.splitLayout==='single'?'active':''}" onclick="setPref('splitLayout','single')">单栏居中</button>
       </div>
     </div>` : ''}
     <div class="pref-row">
-      <span class="pref-lbl">每页显示题量（取消 20 题强制翻页）</span>
+      <span class="pref-lbl">每页题量</span>
       <div class="seg">
-        <button class="${state.pageSize==='all'?'active':''}" onclick="setPref('pageSize','all')">全部显示</button>
-        <button class="${state.pageSize==='50'?'active':''}" onclick="setPref('pageSize','50')">每页 50</button>
-        <button class="${state.pageSize==='100'?'active':''}" onclick="setPref('pageSize','100')">每页 100</button>
-        <button class="${state.pageSize==='20'?'active':''}" onclick="setPref('pageSize','20')">每页 20</button>
+        <button class="${state.pageSize==='all'?'active':''}" onclick="setPref('pageSize','all')">全部</button>
+        <button class="${state.pageSize==='50'?'active':''}" onclick="setPref('pageSize','50')">50</button>
+        <button class="${state.pageSize==='100'?'active':''}" onclick="setPref('pageSize','100')">100</button>
+        <button class="${state.pageSize==='20'?'active':''}" onclick="setPref('pageSize','20')">20</button>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
-      <button class="pill-btn primary" style="justify-content:center;height:34px;font-size:12.5px;" onclick="closeAppearPopover();openExportModal()">输出与打印试卷</button>
-      <button class="pill-btn" style="justify-content:center;height:34px;font-size:12.5px;" onclick="closeAppearPopover();openSubjectModal()">学科与进度同步</button>
+      <button class="pill-btn primary" style="justify-content:center;height:34px;font-size:12.5px;" onclick="closeAppearPopover();openExportModal()">导出试卷</button>
+      <button class="pill-btn" style="justify-content:center;height:34px;font-size:12.5px;" onclick="closeAppearPopover();openSubjectModal()">切换 / 同步</button>
     </div>
   `;
 }
@@ -2864,88 +2827,103 @@ function setFilterProp(key, val) {
   if (key === 'sortMode') localStorage.setItem('sd_sort', val);
   syncFilterInputs(); renderBank(); buildFilterModalBody();
 }
+function toggleFilterMulti(key, val) {
+  if (val === 'all') { state[key] = []; }
+  else {
+    const arr = Array.isArray(state[key]) ? state[key].slice() : [];
+    const idx = arr.indexOf(val);
+    if (idx >= 0) arr.splice(idx, 1); else arr.push(val);
+    state[key] = arr;
+  }
+  state.focusIdx = 0; state.page = 0;
+  syncFilterInputs(); renderBank();
+  if (document.getElementById('prefsModal').classList.contains('open') && currentModalTab === 'filter') buildFilterModalBody();
+}
 function buildFilterModalBody() {
   const s = curSubject(), types = getSubjectTypes(s);
   const hitCount = getFilteredList(getBaseList()).length;
   const inPaperLocked = isPaperChapter(state.chapter) && state.view === 'bank';
-  document.getElementById('modalTitle').textContent = '筛选、排序与刷题设置';
+  const typeArr = Array.isArray(state.typeFilter) ? state.typeFilter : [];
+  const levelArr = Array.isArray(state.levelFilter) ? state.levelFilter : [];
+  const freqArr = Array.isArray(state.freqFilter) ? state.freqFilter : [];
+  document.getElementById('modalTitle').textContent = '筛选与排序';
   document.getElementById('modalBody').innerHTML = `
     <div class="pref-row">
       <span class="pref-lbl">刷题模式</span>
       <div class="seg">
-        <button class="${state.studyMode==='focus'?'active':''}" onclick="setStudyMode('focus');buildFilterModalBody()">单题专注</button>
-        <button class="${state.studyMode==='quiz'?'active':''}" onclick="setStudyMode('quiz');buildFilterModalBody()">${isPaperChapter(state.chapter)?'整卷视图':'列表自测'}</button>
-        <button class="${state.studyMode==='study'?'active':''}" onclick="setStudyMode('study');buildFilterModalBody()">精读全开</button>
+        <button class="${state.studyMode==='focus'?'active':''}" onclick="setStudyMode('focus');buildFilterModalBody()">单题</button>
+        <button class="${state.studyMode==='quiz'?'active':''}" onclick="setStudyMode('quiz');buildFilterModalBody()">${isPaperChapter(state.chapter)?'整卷':'列表'}</button>
+        <button class="${state.studyMode==='study'?'active':''}" onclick="setStudyMode('study');buildFilterModalBody()">精读</button>
       </div>
     </div>
     ${!inPaperLocked ? `
     <div class="pref-row">
-      <span class="pref-lbl">题目排列顺序</span>
+      <span class="pref-lbl">排序</span>
       <div class="fchip-group">
-        <button class="fchip-opt ${state.sortMode==='default'?'active':''}" onclick="setFilterProp('sortMode','default')">默认课程序</button>
+        <button class="fchip-opt ${state.sortMode==='default'?'active':''}" onclick="setFilterProp('sortMode','default')">默认顺序</button>
         <button class="fchip-opt ${state.sortMode==='levelAsc'?'active':''}" onclick="setFilterProp('sortMode','levelAsc')">由易到难</button>
-        <button class="fchip-opt ${state.sortMode==='typeGroup'?'active':''}" onclick="setFilterProp('sortMode','typeGroup')">按题型归类</button>
-        <button class="fchip-opt ${state.sortMode==='todoFirst'?'active':''}" onclick="setFilterProp('sortMode','todoFirst')">错题与未掌握优先</button>
+        <button class="fchip-opt ${state.sortMode==='typeGroup'?'active':''}" onclick="setFilterProp('sortMode','typeGroup')">按题型</button>
+        <button class="fchip-opt ${state.sortMode==='todoFirst'?'active':''}" onclick="setFilterProp('sortMode','todoFirst')">未掌握优先</button>
         <button class="fchip-opt ${state.sortMode==='freqFirst'?'active':''}" onclick="setFilterProp('sortMode','freqFirst')">必考优先</button>
       </div>
     </div>
     <div class="pref-row">
-      <span class="pref-lbl">每页显示数量</span>
+      <span class="pref-lbl">每页题量</span>
       <div class="seg">
-        <button class="${state.pageSize==='all'?'active':''}" onclick="setPref('pageSize','all')">全部不分页</button>
-        <button class="${state.pageSize==='50'?'active':''}" onclick="setPref('pageSize','50')">50 题/页</button>
-        <button class="${state.pageSize==='100'?'active':''}" onclick="setPref('pageSize','100')">100 题/页</button>
-        <button class="${state.pageSize==='20'?'active':''}" onclick="setPref('pageSize','20')">20 题/页</button>
+        <button class="${state.pageSize==='all'?'active':''}" onclick="setPref('pageSize','all')">全部</button>
+        <button class="${state.pageSize==='50'?'active':''}" onclick="setPref('pageSize','50')">50</button>
+        <button class="${state.pageSize==='100'?'active':''}" onclick="setPref('pageSize','100')">100</button>
+        <button class="${state.pageSize==='20'?'active':''}" onclick="setPref('pageSize','20')">20</button>
       </div>
     </div>` : ''}
     <div class="pref-row">
-      <span class="pref-lbl">题型筛选</span>
+      <span class="pref-lbl">题型（可多选）</span>
       <div class="fchip-group">
-        <button class="fchip-opt ${state.typeFilter==='all'?'active':''}" onclick="setFilterProp('typeFilter','all')">全部题型</button>
-        ${types.map(t => `<button class="fchip-opt ${state.typeFilter===t?'active':''}" onclick="setFilterProp('typeFilter','${jsAttr(t)}')">${escapeHtml(t)}</button>`).join('')}
+        <button class="fchip-opt ${!typeArr.length?'active':''}" onclick="toggleFilterMulti('typeFilter','all')">全部</button>
+        ${types.map(t => `<button class="fchip-opt ${typeArr.includes(t)?'active':''}" onclick="toggleFilterMulti('typeFilter','${jsAttr(t)}')">${escapeHtml(t)}</button>`).join('')}
       </div>
     </div>
     ${s.questions.some(q => q.level) ? `
     <div class="pref-row">
-      <span class="pref-lbl">难度梯度</span>
+      <span class="pref-lbl">难度（可多选）</span>
       <div class="fchip-group">
-        <button class="fchip-opt ${state.levelFilter==='all'?'active':''}" onclick="setFilterProp('levelFilter','all')">全部难度</button>
-        <button class="fchip-opt ${state.levelFilter==='Lv.1 入门'?'active':''}" onclick="setFilterProp('levelFilter','Lv.1 入门')">Lv.1 入门送分</button>
-        <button class="fchip-opt ${state.levelFilter==='Lv.2 期末'?'active':''}" onclick="setFilterProp('levelFilter','Lv.2 期末')">Lv.2 期末主力</button>
-        <button class="fchip-opt ${state.levelFilter==='Lv.3 提分'?'active':''}" onclick="setFilterProp('levelFilter','Lv.3 提分')">Lv.3 易错提分</button>
+        <button class="fchip-opt ${!levelArr.length?'active':''}" onclick="toggleFilterMulti('levelFilter','all')">全部</button>
+        <button class="fchip-opt ${levelArr.includes('Lv.1 入门')?'active':''}" onclick="toggleFilterMulti('levelFilter','Lv.1 入门')">Lv.1 入门</button>
+        <button class="fchip-opt ${levelArr.includes('Lv.2 期末')?'active':''}" onclick="toggleFilterMulti('levelFilter','Lv.2 期末')">Lv.2 期末</button>
+        <button class="fchip-opt ${levelArr.includes('Lv.3 提分')?'active':''}" onclick="toggleFilterMulti('levelFilter','Lv.3 提分')">Lv.3 提分</button>
       </div>
     </div>` : ''}
     <div class="pref-row">
-      <span class="pref-lbl">考频等级</span>
+      <span class="pref-lbl">考频（可多选）</span>
       <div class="fchip-group">
-        <button class="fchip-opt ${state.freqFilter==='all'?'active':''}" onclick="setFilterProp('freqFilter','all')">全部考频</button>
-        <button class="fchip-opt ${state.freqFilter==='必考'?'active':''}" onclick="setFilterProp('freqFilter','必考')">核心必考</button>
-        <button class="fchip-opt ${state.freqFilter==='基础'?'active':''}" onclick="setFilterProp('freqFilter','基础')">基础必会</button>
-        <button class="fchip-opt ${state.freqFilter==='hideSkip'?'active':''}" onclick="setFilterProp('freqFilter','hideSkip')">隐藏拓展</button>
+        <button class="fchip-opt ${!freqArr.length?'active':''}" onclick="toggleFilterMulti('freqFilter','all')">全部</button>
+        <button class="fchip-opt ${freqArr.includes('必考')?'active':''}" onclick="toggleFilterMulti('freqFilter','必考')">必考</button>
+        <button class="fchip-opt ${freqArr.includes('基础')?'active':''}" onclick="toggleFilterMulti('freqFilter','基础')">基础</button>
+        <button class="fchip-opt ${freqArr.includes('拓展')?'active':''}" onclick="toggleFilterMulti('freqFilter','拓展')">拓展</button>
       </div>
     </div>
     <div class="pref-row">
-      <span class="pref-lbl">掌握状态</span>
+      <span class="pref-lbl">状态</span>
       <div class="fchip-group">
-        <button class="fchip-opt ${state.statusFilter==='all'?'active':''}" onclick="setFilterProp('statusFilter','all')">全部状态</button>
-        <button class="fchip-opt ${state.statusFilter==='todo'?'active':''}" onclick="setFilterProp('statusFilter','todo')">仅未掌握</button>
-        <button class="fchip-opt ${state.statusFilter==='done'?'active':''}" onclick="setFilterProp('statusFilter','done')">仅已掌握</button>
+        <button class="fchip-opt ${state.statusFilter==='all'?'active':''}" onclick="setFilterProp('statusFilter','all')">全部</button>
+        <button class="fchip-opt ${state.statusFilter==='todo'?'active':''}" onclick="setFilterProp('statusFilter','todo')">未掌握</button>
+        <button class="fchip-opt ${state.statusFilter==='done'?'active':''}" onclick="setFilterProp('statusFilter','done')">已掌握</button>
       </div>
     </div>
     ${state.view === 'wrong' ? `
     <div class="pref-row">
-      <span class="pref-lbl">错题本范围</span>
+      <span class="pref-lbl">错题范围</span>
       <div class="fchip-group">
-        <button class="fchip-opt ${state.wrongScope==='all'?'active':''}" onclick="setFilterProp('wrongScope','all')">全部错题与收藏</button>
-        <button class="fchip-opt ${state.wrongScope==='wrongOnly'?'active':''}" onclick="setFilterProp('wrongScope','wrongOnly')">仅错题（含理由未全）</button>
-        <button class="fchip-opt ${state.wrongScope==='favOnly'?'active':''}" onclick="setFilterProp('wrongScope','favOnly')">仅手动收藏</button>
+        <button class="fchip-opt ${state.wrongScope==='all'?'active':''}" onclick="setFilterProp('wrongScope','all')">全部</button>
+        <button class="fchip-opt ${state.wrongScope==='wrongOnly'?'active':''}" onclick="setFilterProp('wrongScope','wrongOnly')">仅错题</button>
+        <button class="fchip-opt ${state.wrongScope==='favOnly'?'active':''}" onclick="setFilterProp('wrongScope','favOnly')">仅收藏</button>
       </div>
     </div>` : ''}
     <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border);gap:10px;">
-      <span class="result-info" style="font-weight:700;color:var(--text);">实时命中 ${hitCount} 题</span>
+      <span class="result-info" style="font-weight:700;color:var(--text);">命中 ${hitCount} 题</span>
       <div style="display:flex;gap:8px;">
         <button class="pill-btn" onclick="resetFilters()">重置</button>
-        <button class="pill-btn primary" onclick="closePrefsModal()">查看结果</button>
+        <button class="pill-btn primary" onclick="closePrefsModal()">完成</button>
       </div>
     </div>
   `;
@@ -2955,21 +2933,19 @@ function openSubjectModal() {
   currentModalTab = 'subject';
   const cards = SUBJECTS.map(s => {
     const rec = getSubjRec(s.id), done = s.questions.filter(q => rec.done[q.id]).length, active = s.id === state.subjectId ? ' active' : '';
-    return `<button class="subj-card${active}" onclick="switchSubject('${s.id}')"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="font-size:15px;color:var(--text);">${escapeHtml(s.name)}</strong><span class="tag tag-id">${done}/${s.questions.length} 题</span></div><div style="font-size:12.5px;color:var(--muted);">${escapeHtml(s.edition || '')} · 全 ${s.knowledgeBase.length} 章知识库</div></button>`;
+    return `<button class="subj-card${active}" onclick="switchSubject('${s.id}')"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="font-size:15px;color:var(--text);">${escapeHtml(s.name)}</strong><span class="tag tag-id">${done}/${s.questions.length} 题</span></div><div style="font-size:12.5px;color:var(--muted);">${escapeHtml(s.edition || '')}</div></button>`;
   }).join('');
-  openModalBox('学科空间与跨设备进度同步', `
-    <div class="pref-row"><span class="pref-lbl">选择当前学习学科</span>${cards}
-      <div class="subj-future"><strong>多学科扩展架构已就绪</strong>：后续加入其他专业课时仅需向 <code>SUBJECTS</code> 追加对应学科模块即可自动复用全部界面与导出功能。</div>
-    </div>
+  openModalBox('学科与进度', `
+    <div class="pref-row"><span class="pref-lbl">切换学科</span>${cards}</div>
     <div class="pref-row">
-      <span class="pref-lbl">跨设备学习记录同步</span>
+      <span class="pref-lbl">备份与恢复</span>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button class="pill-btn" style="justify-content:center;" onclick="exportProgress()">导出学习进度 (.json)</button>
-        <button class="pill-btn" style="justify-content:center;" onclick="document.getElementById('importFileInput').click()">导入进度恢复</button>
+        <button class="pill-btn" style="justify-content:center;" onclick="exportProgress()">导出进度</button>
+        <button class="pill-btn" style="justify-content:center;" onclick="document.getElementById('importFileInput').click()">导入恢复</button>
       </div>
     </div>
     <div style="padding-top:8px;border-top:1px solid var(--border);">
-      <button class="pill-btn" style="width:100%;justify-content:center;color:var(--err);" onclick="confirmResetSubject()">清空当前学科全部记录</button>
+      <button class="pill-btn" style="width:100%;justify-content:center;color:var(--err);" onclick="confirmResetSubject()">清空当前学科记录</button>
     </div>
   `);
 }
