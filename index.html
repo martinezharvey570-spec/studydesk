@@ -883,20 +883,61 @@
   }
   .back-top.show { display: inline-block; }
 
+  #printRoot { display: none; }
+  .export-opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .export-card {
+    border: 1px solid var(--border-strong); border-radius: 12px; padding: 12px 14px;
+    background: var(--surface-sub); text-align: left; cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .export-card.active { border-color: var(--accent); background: var(--accent-soft); }
+  .export-card strong { display: block; font-size: 13.5px; color: var(--text); margin-bottom: 2px; }
+  .export-card span { font-size: 12px; color: var(--muted); }
+
   @media print {
-    header, .top-progress, aside, .context-bar, .focus-dock, .kbd-hint, .q-tools, .action-row,
-    .mobile-dock, .global-hud, .toast, .back-top, .kb-footer-nav, .kb-sec-pills, .kb-kit-tabs, .pager, .reason-check-bar {
-      display: none !important;
+    body {
+      background: #ffffff !important; color: #111111 !important; font-size: 10.5pt; line-height: 1.55;
+      --bg: #ffffff; --surface: #ffffff; --surface-tonal: #f3f6fa; --surface-sub: #f8fafc;
+      --surface-hover: #eef2f6; --text: #111111; --text-sec: #222222; --muted: #555555;
+      --border: #d0d7de; --border-strong: #94a3b8;
+      --accent: #1a56db; --accent-soft: #eff6ff; --accent-border: #bfdbfe;
+      --ok: #137333; --err: #c5221f; --warn: #92400e;
+      --inline-code-bg: #f1f5f9; --inline-code-fg: #111111; --code-bg: #f8fafc; --code-fg: #111111;
     }
-    body { background: #fff !important; color: #000 !important; font-size: 11pt; line-height: 1.5; }
-    .shell, .split-board { display: block !important; max-width: none !important; padding: 0 !important; }
-    .split-pane { max-height: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
-    .q-card, .kb-sec-card, .paper-masthead, .sec-divider {
-      box-shadow: none !important; border: 1px solid #cbd5e1 !important;
-      break-inside: avoid; page-break-inside: avoid; margin-bottom: 10pt !important; padding: 10pt 12pt !important;
+    body > *:not(#printRoot) { display: none !important; }
+    #printRoot { display: block !important; width: 100%; max-width: none; margin: 0; padding: 0; color: #111111; }
+    .pr-header { border-bottom: 2px solid #111; padding-bottom: 10pt; margin-bottom: 14pt; text-align: center; }
+    .pr-title { font-size: 16pt; font-weight: 800; margin: 0 0 4pt; color: #000; }
+    .pr-sub { font-size: 10pt; color: #444; margin: 0 0 8pt; }
+    .pr-meta-line { font-size: 10pt; color: #222; display: flex; justify-content: center; gap: 22pt; }
+    .pr-score-tbl { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 9.5pt; }
+    .pr-score-tbl th, .pr-score-tbl td { border: 1px solid #333; padding: 4pt 8pt; text-align: center; }
+    .pr-sec-head {
+      font-size: 12.5pt; font-weight: 800; color: #000; background: #f3f6fa;
+      border-left: 4px solid #1a56db; padding: 5pt 10pt; margin: 14pt 0 8pt;
+      break-after: avoid; page-break-after: avoid;
     }
-    body.print-with-ans .ans-panel, body.print-with-ans .subq-ans-panel { display: block !important; }
-    body.print-no-ans .ans-panel, body.print-no-ans .subq-ans-panel { display: none !important; }
+    .pr-sec-sub { font-size: 9.5pt; font-weight: 500; color: #444; margin-left: 8pt; }
+    .pr-q { margin-bottom: 12pt; padding-bottom: 10pt; border-bottom: 1px solid #e2e8f0; }
+    .pr-q-head { font-weight: 700; color: #000; margin-bottom: 4pt; break-after: avoid; page-break-after: avoid; }
+    .pr-q-id { font-family: ui-monospace, monospace; font-size: 9pt; color: #555; margin-left: 6pt; font-weight: 500; }
+    .pr-opts { display: grid; gap: 3pt; margin: 5pt 0 6pt 14pt; }
+    .pr-opts.is-tf { grid-template-columns: 1fr 1fr; max-width: 240pt; }
+    .pr-blank-space {
+      height: 54pt; border: 1px dashed #cbd5e1; border-radius: 4pt; margin: 6pt 0 4pt;
+      padding: 4pt 8pt; font-size: 9pt; color: #777;
+    }
+    .pr-blank-space.lg { height: 96pt; }
+    .pr-subq { margin: 6pt 0 6pt 12pt; padding-left: 8pt; border-left: 2px solid #cbd5e1; }
+    .pr-ans-box {
+      margin-top: 6pt; padding: 7pt 10pt; background: #f8fafc;
+      border: 1px solid #cbd5e1; border-left: 3px solid #1a56db; border-radius: 3pt;
+    }
+    .pr-ans-box .sec-block { background: #ffffff; border: 1px solid #e2e8f0; padding: 5pt 8pt; margin-top: 4pt; }
+    .pr-ans-box p, .pr-q p { margin: 0 0 4pt; }
+    .pr-q pre { border: 1px solid #cbd5e1; background: #f8fafc !important; color: #111 !important; padding: 6pt 8pt; white-space: pre-wrap; }
+    .pr-q .phys-fig { border: 1px solid #d0d7de; background: #fff; break-inside: avoid; page-break-inside: avoid; max-width: 340pt; }
+    .pr-q tr { break-inside: avoid; page-break-inside: avoid; }
   }
 </style>
 </head>
@@ -1070,8 +1111,7 @@
               <button class="menu-item" onclick="toggleAllAns(false);closeToolsMenu()">全部收起解析</button>
               <button class="menu-item" onclick="redoCurrentList();closeToolsMenu()">重做当前列表</button>
               <div class="menu-sep"></div>
-              <button class="menu-item" onclick="printSheet(false);closeToolsMenu()">打印纯题卷</button>
-              <button class="menu-item" onclick="printSheet(true);closeToolsMenu()">打印含解析版</button>
+              <button class="menu-item" onclick="openExportModal();closeToolsMenu()">输出与打印试卷 (PDF / Word / MD)</button>
               <div class="menu-sep"></div>
               <button class="menu-item danger" onclick="resetSubjectProgress();closeToolsMenu()">清空本学科记录</button>
             </div>
@@ -1119,6 +1159,7 @@
 <input type="file" id="importFileInput" accept="application/json" style="display:none;" onchange="handleImportProgress(event)" />
 <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到顶部</button>
 <div class="toast" id="toast">已复制</div>
+<div id="printRoot" aria-hidden="true"></div>
 
 <script>
 /* ================= 多学科可扩展注册表 ================= */
@@ -1227,6 +1268,9 @@ function applyPrefs() {
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-size', state.size);
   document.documentElement.setAttribute('data-density', state.density);
+  let metaTc = document.querySelector('meta[name="theme-color"]');
+  if (!metaTc) { metaTc = document.createElement('meta'); metaTc.name = 'theme-color'; document.head.appendChild(metaTc); }
+  metaTc.content = state.theme === 'dark' ? '#191d25' : (state.theme === 'sepia' ? '#fcf9f2' : '#ffffff');
 
   document.getElementById('modeListBtn').textContent = isPaperChapter(state.chapter) ? '整卷' : '列表';
   document.querySelectorAll('.mode-btn').forEach(btn => {
@@ -2079,6 +2123,7 @@ function renderOverview() {
         <p class="ov-hero-desc">${escapeHtml(s.subtitle || '')}</p>
       </div>
       <div class="ov-hero-actions">
+        <button class="pill-btn" onclick="openExportModal('paper')">输出试卷 (PDF/Word)</button>
         <button class="pill-btn" onclick="setView('kb')">完整知识库</button>
         <button class="pill-btn primary" onclick="setView('bank')">进入题库练习</button>
       </div>
@@ -2446,6 +2491,7 @@ function renderBank() {
   } else if (inPaper) {
     // 整套真题复原卷：绝不截断分页，按四大题结构完整呈现
     const doneCnt = currentFiltered.filter(q => rec.done[q.id]).length;
+    const totalPts = currentFiltered.reduce((acc, q) => acc + (parseInt(q.score || '0', 10) || 0), 0);
     const groups = groupItemsByType(currentFiltered);
     const matrixHtml = groups.map(g => {
       const m = getPaperSectionMeta(g.type);
@@ -2466,11 +2512,12 @@ function renderBank() {
           <div>
             <div class="paper-eyebrow">完整期末真题复原卷 · 整卷连续视图</div>
             <h2 class="paper-title">${escapeHtml(state.chapter)}</h2>
-            <p class="paper-sub">满分 100 分 · 共 ${currentFiltered.length} 题 · 已掌握 ${doneCnt} 题 · 辨析题支持“判正误 + 写理由”双步自测</p>
+            <p class="paper-sub">${totalPts ? `总计 ${totalPts} 分 · ` : ''}共 ${currentFiltered.length} 题 · 已掌握 ${doneCnt} 题 · 辨析题支持“判正误 + 写理由”双步自测</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="pill-btn" onclick="toggleAllAns(true)">整卷展开解析</button>
-            <button class="pill-btn" onclick="toggleAllAns(false)">整卷收起解析</button>
+            <button class="pill-btn primary" onclick="openExportModal('paper')">输出本套试卷</button>
+            <button class="pill-btn" onclick="toggleAllAns(true)">展开解析</button>
+            <button class="pill-btn" onclick="toggleAllAns(false)">收起解析</button>
           </div>
         </div>
         <div class="paper-matrix">${matrixHtml}</div>
@@ -3181,12 +3228,11 @@ function buildModalContent(tab) {
       </div>
     </div>` : ''}
     <div class="pref-row">
-      <span class="pref-lbl">数据与导出</span>
+      <span class="pref-lbl">试卷输出与学习数据同步</span>
+      <button class="pill-btn primary" style="justify-content:center;" onclick="openExportModal()">打开试卷输出中心 (PDF 打印 / Word / MD)</button>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button class="pill-btn" style="justify-content:center;" onclick="exportProgress()">导出进度 (.json)</button>
-        <button class="pill-btn" style="justify-content:center;" onclick="document.getElementById('importFileInput').click()">导入进度</button>
-        <button class="pill-btn" style="justify-content:center;" onclick="printSheet(false)">打印纯题卷</button>
-        <button class="pill-btn" style="justify-content:center;" onclick="printSheet(true)">打印含解析版</button>
+        <button class="pill-btn" style="justify-content:center;" onclick="exportProgress()">导出学习进度 (.json)</button>
+        <button class="pill-btn" style="justify-content:center;" onclick="document.getElementById('importFileInput').click()">导入学习进度</button>
       </div>
       <button class="pill-btn" style="justify-content:center;color:var(--err);" onclick="resetSubjectProgress();closePrefsModal()">清空当前学科全部记录</button>
     </div>
@@ -3194,15 +3240,339 @@ function buildModalContent(tab) {
   document.getElementById('modalBody').innerHTML = html;
 }
 
-function exportProgress() {
-  const blob = new Blob([JSON.stringify(allRecords, null, 2)], { type: 'application/json' });
+/* ================= 试卷输出引擎（隔离 PDF 打印 / Word .doc / Markdown .md） ================= */
+const exportState = { scope: 'paper', withAns: false };
+
+function getExportOptions() {
+  const s = curSubject(), rec = curRec();
+  const paperCh = (s.chapters || []).find(c => isPaperChapter(c));
+  const paperCnt = paperCh ? s.questions.filter(q => q.chapter === paperCh).length : 0;
+  const wrongCnt = s.questions.filter(q => isQuestionWrong(q, rec) || !!rec.fav[q.id]).length;
+  const curCnt = (state.view === 'bank' || state.view === 'wrong') && currentFiltered.length ? currentFiltered.length : 0;
+  const opts = [];
+  if (paperCh && paperCnt) opts.push({ id: 'paper', title: '整套真题复原卷', desc: `${paperCnt} 题 · 100 分完整试卷` });
+  if (curCnt && !(paperCh && state.chapter === paperCh && curCnt === paperCnt)) {
+    opts.push({ id: 'current', title: '当前筛选全部题目', desc: `共 ${curCnt} 题（不受分页限制）` });
+  }
+  opts.push({ id: 'all', title: `${s.shortName}全部题库合集`, desc: `共 ${s.questions.length} 题（全部分章汇总）` });
+  if (wrongCnt) opts.push({ id: 'wrong', title: '当前错题本与收藏', desc: `共 ${wrongCnt} 题` });
+  return opts;
+}
+
+function getExportData(scope) {
+  const s = curSubject(), rec = curRec();
+  const paperCh = (s.chapters || []).find(c => isPaperChapter(c));
+  if (scope === 'paper' && paperCh) {
+    return { title: paperCh, subtitle: `${s.name} · 期末真题复原卷`, isPaper: true, items: s.questions.filter(q => q.chapter === paperCh) };
+  }
+  if (scope === 'current' && (state.view === 'bank' || state.view === 'wrong') && currentFiltered.length) {
+    const sub = state.chapter === 'all' ? '全部章节' : state.chapter;
+    return { title: `${s.name} — ${sub}`, subtitle: `共 ${currentFiltered.length} 题`, isPaper: isPaperChapter(state.chapter), items: currentFiltered.slice() };
+  }
+  if (scope === 'wrong') {
+    const items = s.questions.filter(q => isQuestionWrong(q, rec) || !!rec.fav[q.id]);
+    return { title: `${s.name} — 错题与重点收藏强化卷`, subtitle: `共 ${items.length} 题`, isPaper: false, items };
+  }
+  return { title: `${s.name} — 全学科完整题库汇编`, subtitle: `${s.edition || ''} · 共 ${s.questions.length} 题`, isPaper: false, items: s.questions.slice() };
+}
+
+function openExportModal(preferredScope) {
+  const opts = getExportOptions();
+  if (preferredScope && opts.some(o => o.id === preferredScope)) exportState.scope = preferredScope;
+  else if (!opts.some(o => o.id === exportState.scope)) exportState.scope = opts[0].id;
+  currentModalTab = 'export';
+  buildExportModalBody(opts);
+  document.getElementById('prefsModal').classList.add('open');
+  document.getElementById('backdrop').classList.add('open');
+}
+
+function buildExportModalBody(opts) {
+  opts = opts || getExportOptions();
+  document.getElementById('modalTitle').textContent = '试卷输出与打印中心';
+  const scopeCards = opts.map(o => `
+    <button class="export-card ${exportState.scope === o.id ? 'active' : ''}" onclick="exportState.scope='${o.id}';buildExportModalBody()">
+      <strong>${escapeHtml(o.title)}</strong>
+      <span>${escapeHtml(o.desc)}</span>
+    </button>
+  `).join('');
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="pref-row">
+      <span class="pref-lbl">1. 选择要输出的题目范围</span>
+      <div class="export-opt-grid">${scopeCards}</div>
+    </div>
+    <div class="pref-row">
+      <span class="pref-lbl">2. 选择内容版本</span>
+      <div class="seg">
+        <button class="${!exportState.withAns ? 'active' : ''}" onclick="exportState.withAns=false;buildExportModalBody()">纯题空白卷（自测打印）</button>
+        <button class="${exportState.withAns ? 'active' : ''}" onclick="exportState.withAns=true;buildExportModalBody()">完整含答案与解析版</button>
+      </div>
+    </div>
+    <div class="pref-row">
+      <span class="pref-lbl">3. 选择输出格式（全部离线秒生成）</span>
+      <div style="display:grid;gap:8px;">
+        <button class="pill-btn primary" style="justify-content:center;height:40px;" onclick="triggerPrintPaper(exportState.scope, exportState.withAns)">打印 / 浏览器另存为 PDF（推荐）</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="pill-btn" style="justify-content:center;height:38px;" onclick="downloadWordPaper(exportState.scope, exportState.withAns)">导出 Word 试卷 (.doc)</button>
+          <button class="pill-btn" style="justify-content:center;height:38px;" onclick="downloadMarkdownPaper(exportState.scope, exportState.withAns)">导出 Markdown (.md)</button>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.5;">
+        提示：点击“打印 / 另存为 PDF”会先关闭网页弹窗与背景主题，输出黑白纯净 A4 试卷排版；Word 与 Markdown 版会直接下载到设备。
+      </div>
+    </div>
+  `;
+}
+
+function resolvePrintSvgColors(html) {
+  return html
+    .replace(/var\(--accent-soft\)/g, '#eff6ff')
+    .replace(/var\(--accent\)/g, '#1a56db')
+    .replace(/var\(--err\)/g, '#c5221f')
+    .replace(/var\(--text-sec\)/g, '#334155')
+    .replace(/var\(--text\)/g, '#111827')
+    .replace(/var\(--muted\)/g, '#64748b')
+    .replace(/var\(--surface-hover\)/g, '#f1f5f9')
+    .replace(/var\(--surface\)/g, '#ffffff')
+    .replace(/var\(--border-strong\)/g, '#94a3b8')
+    .replace(/var\(--border\)/g, '#cbd5e1');
+}
+
+function buildPrintablePaperHtml(scope, withAns) {
+  const data = getExportData(scope);
+  const items = data.items || [];
+  if (!items.length) return '<p>当前范围暂无可输出题目。</p>';
+
+  const totalPts = items.reduce((acc, q) => acc + (parseInt(q.score || '0', 10) || 0), 0);
+  const groups = (scope === 'all' && !data.isPaper)
+    ? (() => {
+        const byCh = []; const map = new Map();
+        items.forEach((q, idx) => {
+          const ch = q.chapter || '未分章';
+          if (!map.has(ch)) { const g = { title: ch, sub: '', entries: [] }; map.set(ch, g); byCh.push(g); }
+          map.get(ch).entries.push({ q, globalIdx: idx });
+        });
+        return byCh;
+      })()
+    : groupItemsByType(items).map((g, gIdx) => {
+        const m = data.isPaper ? getPaperSectionMeta(g.type) : { title: `${SECTION_CN_NUMS[gIdx] || (gIdx + 1)}、${g.type}`, sub: `共 ${g.entries.length} 题` };
+        return { title: m.title, sub: m.sub, entries: g.entries };
+      });
+
+  const scoreTable = data.isPaper ? `
+    <table class="pr-score-tbl">
+      <tr><th>题号</th>${groups.map(g => `<th>${escapeHtml(g.title)}</th>`).join('')}<th>总分</th></tr>
+      <tr><td>分值</td>${groups.map(g => {
+        const pts = g.entries.reduce((a, e) => a + (parseInt(e.q.score || '0', 10) || 0), 0);
+        return `<td>${pts} 分</td>`;
+      }).join('')}<td>${totalPts} 分</td></tr>
+      <tr><td>得分</td>${groups.map(() => '<td>&emsp;</td>').join('')}<td>&emsp;</td></tr>
+    </table>
+  ` : '';
+
+  const headerHtml = `
+    <div class="pr-header">
+      <h1 class="pr-title">${escapeHtml(data.title)}（${withAns ? '教师精讲含解析版' : '纯题空白卷'}）</h1>
+      <p class="pr-sub">${escapeHtml(data.subtitle)}${totalPts ? ` · 满分 ${totalPts} 分` : ''}</p>
+      <div class="pr-meta-line"><span>专业班级：________________</span><span>姓名：____________</span><span>学号：______________</span></div>
+      ${scoreTable}
+    </div>
+  `;
+
+  const renderPrintQuestion = (q, num) => {
+    const scoreTag = q.score ? `（${escapeHtml(q.score)}）` : '';
+    const srcTag = q.sourceTag ? `<span class="pr-q-id">[${escapeHtml(q.sourceTag)}]</span>` : '';
+    const optsHtml = Array.isArray(q.options) && q.options.length ? `
+      <div class="pr-opts ${q.type === '辨析题' ? 'is-tf' : ''}">
+        ${q.options.map(o => `<div>${q.type === '辨析题' ? '□ ' : ''}${renderInline(o)}</div>`).join('')}
+      </div>
+    ` : '';
+    const hasSubq = Array.isArray(q.subquestions) && q.subquestions.length > 0;
+
+    let blankHtml = '';
+    if (!withAns && !hasSubq) {
+      if (q.type === '辨析题') blankHtml = `<div class="pr-blank-space">判断正误并说明理由：</div>`;
+      else if (q.type === '简答题' || q.type === '实验题' || q.type === '计算题' || q.type === '简答与大题') {
+        blankHtml = `<div class="pr-blank-space ${q.type === '计算题' || q.type === '实验题' ? 'lg' : ''}">作答区：</div>`;
+      }
+    }
+
+    let subHtml = '';
+    if (hasSubq) {
+      subHtml = q.subquestions.map((sq, idx) => `
+        <div class="pr-subq">
+          <div><strong>${escapeHtml(sq.label || `第(${idx + 1})问`)}</strong> ${formatRichText(sq.stem)}</div>
+          ${withAns ? `
+            <div class="pr-ans-box">
+              <div><strong>参考答案：</strong>${formatRichText(sq.answer)}</div>
+              ${sq.analysis ? `<div style="margin-top:4pt;">${renderAnalysisBlocks(sq.analysis)}</div>` : ''}
+            </div>
+          ` : `<div class="pr-blank-space">答题留白：</div>`}
+        </div>
+      `).join('');
+    }
+
+    const ansHtml = (withAns && !hasSubq) ? `
+      <div class="pr-ans-box">
+        <div><strong>参考答案：</strong>${formatRichText(q.answer)}</div>
+        ${q.analysis ? `<div style="margin-top:4pt;">${renderAnalysisBlocks(q.analysis)}</div>` : ''}
+      </div>
+    ` : '';
+
+    return `
+      <div class="pr-q">
+        <div class="pr-q-head">${num}. ${scoreTag}${q.type === '辨析题' ? ' [ &emsp; ] ' : ''}<span class="pr-q-id">${escapeHtml(q.id)}</span>${srcTag}</div>
+        <div>${formatRichText(q.stem)}</div>
+        ${q.diagram ? renderDiagramHtml(q.diagram) : ''}
+        ${optsHtml}
+        ${blankHtml}
+        ${subHtml}
+        ${ansHtml}
+      </div>
+    `;
+  };
+
+  const bodyHtml = groups.map(g => `
+    <div class="pr-sec-head">${escapeHtml(g.title)}${g.sub ? `<span class="pr-sec-sub">${escapeHtml(g.sub)}</span>` : ''}</div>
+    ${g.entries.map(e => renderPrintQuestion(e.q, e.globalIdx + 1)).join('')}
+  `).join('');
+
+  return resolvePrintSvgColors(headerHtml + bodyHtml);
+}
+
+function triggerPrintPaper(scope, withAns) {
+  closeAllOverlays();
+  const root = document.getElementById('printRoot');
+  root.innerHTML = buildPrintablePaperHtml(scope, !!withAns);
+  void root.offsetHeight;
+  const cleanup = () => { root.innerHTML = ''; window.removeEventListener('afterprint', cleanup); };
+  window.addEventListener('afterprint', cleanup);
+  window.print();
+}
+
+function printSheet(withAns) {
+  const scope = isPaperChapter(state.chapter) ? 'paper' : ((state.view === 'bank' || state.view === 'wrong') && currentFiltered.length ? 'current' : 'all');
+  triggerPrintPaper(scope, withAns);
+}
+
+function downloadBlobFile(filename, blob) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `StudyDesk-进度备份-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
-  showToast('已导出进度备份文件');
+  setTimeout(() => {
+    if (a.parentNode) a.parentNode.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 1500);
+}
+
+function downloadWordPaper(scope, withAns) {
+  const inner = buildPrintablePaperHtml(scope, !!withAns);
+  const data = getExportData(scope);
+  const docHtml = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>${escapeHtml(data.title)}</title>
+<style>
+  body { font-family: "SimSun", "Microsoft YaHei", serif; font-size: 10.5pt; line-height: 1.65; color: #111; }
+  .pr-header { text-align: center; border-bottom: 2px solid #111; padding-bottom: 8pt; margin-bottom: 12pt; }
+  .pr-title { font-size: 16pt; font-weight: bold; margin: 0 0 4pt; }
+  .pr-sub { font-size: 10pt; color: #444; margin: 0 0 6pt; }
+  .pr-meta-line { font-size: 10pt; margin-bottom: 6pt; }
+  .pr-score-tbl, table.data-tbl { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.5pt; }
+  .pr-score-tbl th, .pr-score-tbl td, table.data-tbl th, table.data-tbl td { border: 1px solid #333; padding: 4pt 7pt; text-align: left; }
+  table.data-tbl th { background: #f1f5f9; }
+  .pr-sec-head { font-size: 12.5pt; font-weight: bold; background: #eef3fa; padding: 5pt 8pt; border-left: 4px solid #1a56db; margin: 14pt 0 8pt; }
+  .pr-sec-sub { font-size: 9.5pt; font-weight: normal; color: #444; margin-left: 6pt; }
+  .pr-q { margin-bottom: 12pt; padding-bottom: 8pt; border-bottom: 1px solid #d1d5db; }
+  .pr-q-head { font-weight: bold; margin-bottom: 4pt; }
+  .pr-q-id { font-size: 9pt; color: #666; margin-left: 5pt; }
+  .pr-opts { margin: 4pt 0 6pt 14pt; }
+  .pr-blank-space { height: 48pt; border: 1px dashed #94a3b8; padding: 4pt 8pt; margin: 6pt 0; color: #666; font-size: 9pt; }
+  .pr-blank-space.lg { height: 90pt; }
+  .pr-subq { margin: 6pt 0 6pt 12pt; padding-left: 8pt; border-left: 2px solid #94a3b8; }
+  .pr-ans-box { margin-top: 6pt; padding: 6pt 10pt; background: #f8fafc; border: 1px solid #cbd5e1; }
+  .sec-block { background: #ffffff; border: 1px solid #e2e8f0; padding: 5pt 8pt; margin-top: 4pt; }
+  .sec-title { font-weight: bold; color: #1a56db; margin-top: 4pt; }
+  .m-frac { display: inline-block; text-align: center; vertical-align: middle; margin: 0 2px; font-size: 9pt; }
+  .m-num { display: block; border-bottom: 1px solid #111; padding: 0 3px; }
+  .m-den { display: block; padding: 0 3px; }
+  .m-vec { font-weight: bold; }
+  pre { background: #f4f6f8; border: 1px solid #cbd5e1; padding: 6pt; font-family: Consolas, monospace; font-size: 9.5pt; white-space: pre-wrap; }
+  .phys-fig { text-align: center; margin: 8pt auto; }
+  .phys-fig-cap { font-size: 9pt; color: #555; }
+</style>
+` + '<' + '/head>\n<' + 'body>' + inner + '<' + '/body>\n<' + '/html>';
+  const tag = withAns ? '含解析版' : '纯题空白卷';
+  const fname = `${curSubject().shortName}-${scope === 'paper' ? '期末真题复原卷' : '题库输出'}-${tag}.doc`;
+  downloadBlobFile(fname, new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' }));
+  showToast(`已导出 Word 文档：${fname}`);
+}
+
+function downloadMarkdownPaper(scope, withAns) {
+  const data = getExportData(scope);
+  const items = data.items || [];
+  if (!items.length) { showToast('当前范围暂无可输出题目'); return; }
+  const lines = [];
+  lines.push(`# ${data.title}（${withAns ? '含解析版' : '纯题空白卷'}）`);
+  lines.push(`> ${data.subtitle}\n`);
+
+  const groups = (scope === 'all' && !data.isPaper)
+    ? (() => {
+        const byCh = []; const map = new Map();
+        items.forEach((q, idx) => {
+          const ch = q.chapter || '未分章';
+          if (!map.has(ch)) { const g = { title: ch, sub: '', entries: [] }; map.set(ch, g); byCh.push(g); }
+          map.get(ch).entries.push({ q, globalIdx: idx });
+        });
+        return byCh;
+      })()
+    : groupItemsByType(items).map((g, gIdx) => {
+        const m = data.isPaper ? getPaperSectionMeta(g.type) : { title: `${SECTION_CN_NUMS[gIdx] || (gIdx + 1)}、${g.type}`, sub: `共 ${g.entries.length} 题` };
+        return { title: m.title, sub: m.sub, entries: g.entries };
+      });
+
+  groups.forEach(g => {
+    lines.push(`\n## ${g.title}${g.sub ? `（${g.sub}）` : ''}\n`);
+    g.entries.forEach(({ q, globalIdx }) => {
+      const score = q.score ? `（${q.score}）` : '';
+      const src = q.sourceTag ? ` [${q.sourceTag}]` : '';
+      lines.push(`### ${globalIdx + 1}. \`${q.id}\`${score}${src}\n`);
+      lines.push(`${q.stem}\n`);
+      if (Array.isArray(q.options) && q.options.length) {
+        q.options.forEach(o => lines.push(`- ${o}`));
+        lines.push('');
+      }
+      if (Array.isArray(q.subquestions) && q.subquestions.length) {
+        q.subquestions.forEach((sq, i) => {
+          lines.push(`**${sq.label || `第(${i + 1})问`}** ${sq.stem}\n`);
+          if (withAns) {
+            lines.push(`> **参考答案**：${sq.answer}\n`);
+            if (sq.analysis) lines.push(`${sq.analysis}\n`);
+          }
+        });
+      } else if (withAns) {
+        lines.push(`> **参考答案**：${q.answer}\n`);
+        if (q.analysis) lines.push(`${q.analysis}\n`);
+      }
+      lines.push('---\n');
+    });
+  });
+
+  const tag = withAns ? '含解析版' : '纯题空白卷';
+  const fname = `${curSubject().shortName}-${scope === 'paper' ? '期末真题复原卷' : '题库输出'}-${tag}.md`;
+  downloadBlobFile(fname, new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' }));
+  showToast(`已导出 Markdown 文件：${fname}`);
+}
+
+function exportProgress() {
+  const fname = `StudyDesk-进度备份-${new Date().toISOString().slice(0, 10)}.json`;
+  downloadBlobFile(fname, new Blob([JSON.stringify(allRecords, null, 2)], { type: 'application/json;charset=utf-8' }));
+  showToast('已导出学习进度备份 (.json)');
 }
 function handleImportProgress(ev) {
   const file = ev.target.files && ev.target.files[0];
@@ -3234,22 +3604,26 @@ function toggleFilterMenu(e) { e.stopPropagation(); closeToolsMenu(); document.g
 function closeFilterMenu() { document.getElementById('filterMenu').classList.remove('open'); }
 document.addEventListener('click', () => { closeToolsMenu(); closeFilterMenu(); });
 
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (_) {}
+  document.body.removeChild(ta);
+  showToast('已复制提问口令，直接粘贴到对话窗口即可');
+}
 function copyPrompt(id) {
   const q = curSubject().questions.find(x => x.id === id);
   const shortStem = q ? q.stem.replace(/\s+/g, ' ').slice(0, 50) : '';
   const text = `请帮我再详细讲一下【${id}】这道题：${shortStem}`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast('已复制提问口令，直接粘贴到对话窗口即可'));
+    navigator.clipboard.writeText(text)
+      .then(() => showToast('已复制提问口令，直接粘贴到对话窗口即可'))
+      .catch(() => fallbackCopy(text));
   } else {
-    const ta = document.createElement('textarea');
-    ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-    showToast('已复制提问口令，直接粘贴到对话窗口即可');
+    fallbackCopy(text);
   }
-}
-function printSheet(withAns) {
-  document.body.classList.remove('print-with-ans', 'print-no-ans');
-  document.body.classList.add(withAns ? 'print-with-ans' : 'print-no-ans');
-  window.print();
 }
 function resetSubjectProgress() {
   if (!confirm(`确定要清空【${curSubject().name}】的全部作答、掌握与收藏记录吗？`)) return;
