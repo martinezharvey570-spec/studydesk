@@ -148,15 +148,15 @@
 
   /* 3 档鲜明排版密度：极紧凑 / 标准均衡 / 舒展宽松 */
   [data-density="compact"] {
-    --card-pad: 13px 16px; --card-gap: 9px; --opt-pad: 7px 11px; --opt-gap: 6px;
+    --card-pad: 13px 16px; --hero-pad: 16px 20px; --card-gap: 9px; --opt-pad: 7px 11px; --opt-gap: 6px;
     --sec-gap: 10px; --tbl-pad: 5px 9px; --doc-max: 1360px;
   }
   [data-density="balanced"], [data-density="comfortable"] {
-    --card-pad: 20px 24px; --card-gap: 16px; --opt-pad: 11px 15px; --opt-gap: 9px;
+    --card-pad: 20px 24px; --hero-pad: 24px 28px; --card-gap: 16px; --opt-pad: 11px 15px; --opt-gap: 9px;
     --sec-gap: 16px; --tbl-pad: 8px 12px; --doc-max: 1260px;
   }
   [data-density="spacious"] {
-    --card-pad: 30px 36px; --card-gap: 26px; --opt-pad: 15px 19px; --opt-gap: 13px;
+    --card-pad: 30px 36px; --hero-pad: 32px 38px; --card-gap: 26px; --opt-pad: 15px 19px; --opt-gap: 13px;
     --sec-gap: 24px; --tbl-pad: 11px 15px; --doc-max: 1140px;
   }
 
@@ -311,13 +311,18 @@
   .view-sec.show { display: block; }
   .ov-hero {
     background: var(--hero-bg); border-radius: var(--r-xl); border: 1px solid var(--border-strong);
-    padding: calc(var(--card-pad) + 2px); margin-bottom: var(--card-gap); box-shadow: var(--shadow-card);
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    padding: var(--hero-pad); margin-bottom: var(--card-gap); box-shadow: var(--shadow-card);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px;
   }
-  .ov-hero-sub { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; margin-bottom: 6px; }
-  .ov-hero-title { margin: 0 0 6px; font-size: calc(var(--fs-h2) + 4px); font-weight: 800; letter-spacing: -0.02em; }
-  .ov-hero-desc { margin: 0; font-size: calc(var(--fs-body) * 0.92); color: var(--text-sec); max-width: 620px; }
-  .ov-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ov-hero-info { flex: 1 1 360px; min-width: 0; }
+  .ov-hero-sub {
+    display: inline-flex; align-items: center; padding: 3px 11px; border-radius: var(--r-pill);
+    background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+    font-size: 12px; font-weight: 700; letter-spacing: 0.01em; margin-bottom: 10px; max-width: 100%;
+  }
+  .ov-hero-title { margin: 0 0 8px; font-size: calc(var(--fs-h2) + 5px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .ov-hero-desc { margin: 0; font-size: calc(var(--fs-body) * 0.92); color: var(--text-sec); line-height: 1.6; max-width: 640px; }
+  .ov-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-shrink: 0; }
 
   .ov-featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: var(--card-gap); margin-bottom: var(--sec-gap); }
   .ov-feature-card {
@@ -1400,7 +1405,7 @@ function initSubjectDefaults() {
 function updateTopCrumb(hitCnt) {
   const el = document.getElementById('topCrumb');
   if (!el) return;
-  const s = curSubject(), shortN = s.shortName === '大学物理 CⅡ' ? '物理 CⅡ' : (s.shortName || s.name);
+  const s = curSubject(), shortN = railSubjShort(s);
   if (state.view === 'overview') {
     el.textContent = `${shortN} · 复习总览`;
   } else if (state.view === 'kb') {
@@ -2187,11 +2192,12 @@ function renderOverview() {
     `;
   }).join('');
 
+  const heroTitle = (s.name || '').replace(/CⅡ/g, 'C2');
   document.getElementById('overviewView').innerHTML = `
     <div class="ov-hero">
-      <div>
+      <div class="ov-hero-info">
         <div class="ov-hero-sub">${escapeHtml(s.edition || '')}</div>
-        <h1 class="ov-hero-title">${escapeHtml(s.name)}</h1>
+        <h1 class="ov-hero-title">${escapeHtml(heroTitle)}</h1>
         <p class="ov-hero-desc">${escapeHtml(s.subtitle || '')}</p>
       </div>
       <div class="ov-hero-actions">
