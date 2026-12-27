@@ -1299,7 +1299,7 @@ button.go:hover{background:#183f98}.softLink:hover,.goPractice:hover{text-decora
 .wrong-meta-note{width:100%;min-height:84px;padding:10px 12px;resize:vertical;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-sub);color:var(--text);font-size:calc(var(--fs-body)*0.9);line-height:1.6;outline:none}
 .wrong-meta-note:focus{border-color:var(--accent);background:var(--surface)}
 @media(max-width:560px){.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
+@media(max-width:359px){.topbar-right > button.pill-btn{padding-inline:4px!important;min-width:0!important}.topbar-right{gap:2px!important}}</style>
 </head>
 <body>
 
@@ -1341,7 +1341,6 @@ button.go:hover{background:#183f98}.softLink:hover,.goPractice:hover{text-decora
     <div class="rail-tree" id="railTree"></div>
 
     <div class="rail-foot">
-      <button class="pill-btn" id="resetCurrentPractice" style="grid-column:1/-1;justify-content:center;gap:7px;background:#b63a25;color:white;border:1px solid #ac3724;font-weight:700;font-size:14px;min-height:40px" onclick="confirmPracticeReset(false)"><span aria-hidden="true" style="font-size:20px">↻</span>重置当前学科已做题目</button>
       <button class="pill-btn" style="justify-content:center;height:32px;font-size:12px;" onclick="openSubjectModal()">进度备份</button>
       <button class="pill-btn" style="justify-content:center;height:32px;font-size:12px;" onclick="openExportModal()">导出</button>
     </div>
@@ -1379,6 +1378,7 @@ button.go:hover{background:#183f98}.softLink:hover,.goPractice:hover{text-decora
         <button class="pill-btn ctrl-hidden" id="filterPopBtn" onclick="openFilterModal()">筛选</button>
         <button class="pill-btn ctrl-hidden" id="sheetBtn" onclick="openAnswerSheet()">答题卡</button>
         <button class="pill-btn ctrl-hidden" id="practiceResultBtn" onclick="openPracticeResult()" title="结算本次练习">结算</button>
+        <button class="pill-btn ctrl-hidden" id="resetCurrentPractice" onclick="confirmPracticeReset(false)" title="重置当前学科已做题目">重置</button>
         <button class="icon-btn" id="themeToggleBtn" onclick="toggleQuickTheme()" title="切换浅色/深色模式" aria-label="切换主题"></button>
         <button class="pill-btn" id="appearBtn" onclick="toggleAppearPopover(event)" title="字体与排版">Aa</button>
       </div>
@@ -1737,6 +1737,7 @@ function applyPrefs() {
   if (fBtn) fBtn.classList.toggle('ctrl-hidden', !isQuizView);
   if (sBtn) sBtn.classList.toggle('ctrl-hidden', !isQuizView);
   if (pBtn) pBtn.classList.toggle('ctrl-hidden', !canUsePracticeResult());
+  document.getElementById('resetCurrentPractice').classList.toggle('ctrl-hidden', !canUsePracticeResult());
   if (mobStrip) { mobStrip.classList.toggle('show', !state.globalMode); mobStrip.classList.toggle('modes-only', window.innerWidth >= 768 && window.innerWidth <= 1023 && !!isQuizView && !state.globalMode); }
   if (mobMode) mobMode.classList.toggle('show', isQuizView && !state.globalMode);
 
