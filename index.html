@@ -4366,8 +4366,16 @@ function openSubjectModal() {
         <button class="pill-btn" style="justify-content:center;" onclick="document.getElementById('importFileInput').click()">导入恢复</button>
       </div>
     </div>
+    <div class="pref-row">
+      <span class="pref-lbl">重置已做题目</span>
+      <p class="hint">从头再做一遍，保留收藏、讲义笔记、阅读进度和错题备注。</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px">
+        <button class="pill-btn" style="justify-content:center" onclick="confirmPracticeReset(false)">仅重置当前学科</button>
+        <button class="pill-btn" style="justify-content:center;color:var(--err)" onclick="confirmPracticeReset(true)">重置全部学科</button>
+      </div>
+    </div>
     <div style="padding-top:8px;border-top:1px solid var(--border);">
-      <button class="pill-btn" style="width:100%;justify-content:center;color:var(--err);" onclick="confirmResetSubject()">清空当前学科记录</button>
+      <button class="pill-btn" style="width:100%;justify-content:center;color:var(--err);" onclick="confirmResetSubject()">彻底清空当前学科（含笔记和收藏）</button>
     </div>
   `);
 }
@@ -4419,10 +4427,50 @@ function openConfirmModal(opts) {
     </div>
   `);
 }
+function confirmPracticeReset(everySubject) {
+  const ids = everySubject ? SUBJECTS.map(s=>s.id) : [state.subjectId];
+  const scope = everySubject ? '全部 '+ids.length+' 个学科' : curSubject().name;
+  openConfirmModal({
+    title:'重置已做题目 · '+scope,
+    message:scope+' 的作答、掌握标记、错题列表、练习统计及试卷草稿、计时和成绩都会清除。保留收藏、讲义笔记、阅读进度、错因和备注。此操作无法撤销，建议先导出进度。',
+    confirmText:everySubject?'确认重置全部学科':'确认重置本学科',
+    danger:true,
+    onConfirm:()=>resetPracticeRecords(ids,scope)
+  });
+}
+function resetPracticeRecords(ids,scope){
+  if(deskStorage.getItem(STORAGE_KEY)!==lastRecordJSON){
+    showToast('其他页面已更新进度，请刷新后再重置');
+    return;
+  }
+  const previous=allRecords;
+  const next={...previous};
+  for(const id of ids){
+    if(!previous[id])continue;
+    next[id]={...previous[id],done:{},userAns:{},userReasons:{},manualWrong:{},
+      paperStates:{},practiceSessions:[],lastQid:'',lastChapter:'all'};
+  }
+  allRecords=next;
+  if(!saveRecords()){
+    allRecords=previous;
+    showToast('重置未保存，原记录已保留');
+    return;
+  }
+  clearTimeout(searchDebounceTimer);
+  state.activeSubMap={};state.openMap={};state.subOpenMap={};
+  state.sessionIds=null;state.sessionStartAt=Date.now();
+  state.focusIdx=0;state.page=0;state.statusFilter='all';state.wrongCauseFilter='all';
+  state.kbSearchKw='';state.searchKw='';state.chapter='all';
+  currentFiltered=[];
+  closeAllOverlays();
+  setView('overview');syncSearchInputs();renderRailSubjBar();updateWrongBadge();
+  window.scrollTo({top:0,behavior:'instant'});rememberScreen();
+  showToast(scope+' 已重置，可以重新答题了');
+}
 function confirmResetSubject() {
   openConfirmModal({
     title: '清空当前学科记录',
-    message: `确定要永久清空【${curSubject().name}】的全部做题记录、已掌握标记、错题本与手动收藏吗？此操作不可撤销。`,
+    message: `确定要永久清空【${curSubject().name}】的全部记录，包括讲义笔记、阅读进度、收藏、错题备注及所有答题与试卷记录吗？此操作不可撤销。`,
     confirmText: '确认清空',
     danger: true,
     onConfirm: resetSubjectProgressNow
