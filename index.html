@@ -1341,6 +1341,7 @@ button.go:hover{background:#183f98}.softLink:hover,.goPractice:hover{text-decora
     <div class="rail-tree" id="railTree"></div>
 
     <div class="rail-foot">
+      <button class="pill-btn" id="resetCurrentPractice" style="grid-column:1/-1;justify-content:center;gap:7px;background:#b63a25;color:white;border:1px solid #ac3724;font-weight:700;font-size:14px;min-height:40px" onclick="confirmPracticeReset(false)"><span aria-hidden="true" style="font-size:20px">↻</span>重置当前学科已做题目</button>
       <button class="pill-btn" style="justify-content:center;height:32px;font-size:12px;" onclick="openSubjectModal()">进度备份</button>
       <button class="pill-btn" style="justify-content:center;height:32px;font-size:12px;" onclick="openExportModal()">导出</button>
     </div>
@@ -1807,6 +1808,7 @@ function setStudyMode(mode) {
 }
 
 function setView(view, opts) {
+ afterNavigation();
   clearTimeout(searchDebounceTimer);
   opts = opts || {};
   const prevView = state.view;
@@ -2453,6 +2455,7 @@ function drillTopic(k){
 function paperName(ch){return ch.includes('真题')?'去年真题 · 复原卷':ch.match(/模拟卷[A-Z]/)?.[0].replace('卷','卷 ')||ch}
 function openChapter(id){state.kbSearchKw='';state.lesson='';state.kbScopeFilter='all';setView('kb',{kbChapterId:id})}
 function renderOverview(){
+ afterNavigation();
  const s=curSubject(),r=curRec(),K=s.knowledgeBase,phy=s.id==='phys_c2',j=s.id==='java',all=lessons(),read=all.filter(z=>z.k&&allDone()[z.k]).length;
  const papers=s.chapters.filter(isPaperChapter),total=s.questions.length,got=s.questions.filter(q=>r.done[q.id]).length,chosen=s.questions.filter(q=>isChoiceQuestion(q)&&r.userAns[q.id]),ok=chosen.filter(q=>q.answer.trim().charAt(0).toUpperCase()===r.userAns[q.id]).length;
  const lastLessonTopic=r.lastLesson?topic(r.lastLesson):null;
@@ -2563,6 +2566,7 @@ function topicCard(c,z,i){
  return `<article class="reading" id="kbsec-${i}">${headHtml}${concise?"":front(z)+originalText(z)}${expHtml}${labOut}${workedOut}${walkOut}${wbOut}${exOut}<div class="miniQ">${readerQuiz(z)}</div>${mynotes(z)}${endRow}${pitOut}${refs}</article>`
 }
 function reader(){
+ afterNavigation();
  const c=curSubject().knowledgeBase.find(c=>c.id===state.kbChapterId)||curSubject().knowledgeBase[0],r=curRec(),kw=state.kbSearchKw.trim().toLowerCase(),box=el('kbContainer');
  document.querySelectorAll('#kbExpandSwitch .mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.kbm===state.kbExpandMode));
  if(kw){
@@ -2647,6 +2651,7 @@ function switchKbKitTab(secKey, tabId) {
   card.querySelectorAll('.kb-kit-panel').forEach(p => { p.style.display = p.dataset.panel === tabId ? 'block' : 'none'; });
 }
 function renderKB() {
+ afterNavigation();
   if(curSubject().id!=='db')return reader();
   const s = curSubject(), kw = (state.kbSearchKw || '').trim().toLowerCase();
   document.querySelectorAll('#kbExpandSwitch .mode-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.kbm === state.kbExpandMode));
@@ -3352,6 +3357,7 @@ function patchSingleCard(id) {
 }
 
 function renderBank() {
+ afterNavigation();
   if (state.view !== 'bank' && state.view !== 'papers' && state.view !== 'wrong') return;
   const s = curSubject(), paperChs = (s.chapters || []).filter(c => isPaperChapter(c));
   if (state.view === 'papers') {
@@ -4812,20 +4818,27 @@ function rememberScreen(){
   anchor:anchor?.id,offset:anchor?.getBoundingClientRect().top,
   qid:state.studyMode==='focus'?currentFiltered[state.focusIdx]?.id:null};
  deskStorage.setItem(screenKey,JSON.stringify(data));
+ const key=routeKey();
+ try{
+   if(lastRoute!==null && lastRoute!==key) history.pushState({desk:data},'');
+   else history.replaceState({desk:data},'');
+ }catch(e){console.warn('浏览记录无法保存',e)}
+ lastRoute=key;
 }
 function queueScreen(){
  if(!screenReady||document.hidden)return;
  clearTimeout(screenTimer);screenTimer=setTimeout(rememberScreen,220)
 }
-function resumeScreen(){
- const data=JSON.parse(deskStorage.getItem(screenKey)||'null'),u=data?.ui;
+function resumeScreen(data=JSON.parse(deskStorage.getItem(screenKey)||'null')){
+ const u=data?.ui;
  if(!u||!['overview','kb','bank','papers','wrong'].includes(u.view))return false;
  const s=SUBJECTS.find(x=>x.id===u.subjectId);
  if(!s||!['study','focus','quiz'].includes(u.studyMode))return false;
  if(u.chapter!=='all'&&!s.chapters.includes(u.chapter))return false;
  if(u.view==='papers'&&!isPaperChapter(u.chapter))return false;
  if(![u.page,u.focusIdx].every(n=>Number.isInteger(n)&&n>=0))return false;
- for(const k of screenFields)if(Object.hasOwn(u,k))state[k]=u[k];
+ state.lesson='';state.onlyTopic='';delete state._prevModeBeforeGlobal;
+ for(const k of screenFields)if(Object.hasOwn(u,k))state[k]=structuredClone(u[k]);
  concise=!!data.concise;
  initSubjectDefaults();
  if(state.lesson&&!topic(state.lesson))state.lesson='';
@@ -4851,6 +4864,16 @@ function resumeScreen(){
  requestAnimationFrame(()=>{if(state.view===u.view&&state.subjectId===u.subjectId&&state.lesson===u.lesson)position()});
  return true
 }
+let lastRoute=null,routePending=false;
+function routeKey(){
+ const s=state;
+ return JSON.stringify([s.subjectId,s.view,...(s.view==='overview'?[]:s.view==='kb'?[s.kbChapterId,s.lesson||'',!!s.kbSearchKw]:[s.chapter,s.onlyTopic||'',s.studyMode,s.page,s.focusIdx,!!s.searchKw])]);
+}
+function afterNavigation(){
+ if(!screenReady||routePending)return;
+ routePending=true;
+ queueMicrotask(()=>{routePending=false;if(screenReady&&routeKey()!==lastRoute)rememberScreen()});
+}
 history.scrollRestoration='manual';
 let resumed=false;
 try{resumed=resumeScreen()}catch(err){console.warn('上次界面无法恢复，已返回首页',err)}
@@ -4859,6 +4882,20 @@ if(!resumed){
  initSubjectDefaults();setView('overview')
 }
 screenReady=true;
+rememberScreen();
+window.addEventListener('popstate',e=>{
+ if(!e.state?.desk)return;
+ screenReady=false;
+ clearTimeout(screenTimer);clearTimeout(searchDebounceTimer);
+ closeAllOverlays();
+ try{
+  if(!resumeScreen(e.state.desk))setView('overview');
+  deskStorage.setItem('sd_subject',state.subjectId);
+ }finally{
+  lastRoute=null;screenReady=true;rememberScreen();
+ }
+});
+document.addEventListener('click',()=>{if(screenReady&&screenTimer&&routeKey()===lastRoute)rememberScreen()},true);
 for(const event of ['click','change','input','keydown','toggle','scroll','touchend'])document.addEventListener(event,queueScreen,{capture:true,passive:true});
 function leaveDesk(){
  rememberScreen();
